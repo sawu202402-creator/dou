@@ -1,9 +1,9 @@
 {
-  "version": "2026.11.28.004",
-  "updatedAt": "2026-11-28T12:56:00+05:30",
-  "latestBookId": "chinese-reading-notebook",
+  "version": "2026.12.12.001",
+  "updatedAt": "2026-12-12T16:01:00+05:30",
+  "latestBookId": "secret-wizard-pea",
   "latestPage": 1,
-  "changeType": "updated_book",
-  "summary": "升级积累本为文字主导排版（好词宝石盒+佳句摘抄栏）并支持云端硅基流动声线密钥配置",
-  "silent": true
+  "changeType": "new_book",
+  "summary": "新书上线：《小豌豆的秘密小巫师》（6页全彩绘本+漫画）",
+  "announcement": "小豌豆！你的新故事《小豌豆的秘密小巫师》画好摆上书架第一位啦，快看看会自己打羽毛球的球拍和飞上天的弟弟吧！"
 }

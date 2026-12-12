@@ -1,6 +1,19 @@
 {
   "books": [
     {
+      "id": "secret-wizard-pea",
+      "bookType": "picture_comic",
+      "title": "小豌豆的秘密小巫师",
+      "emoji": "🪄",
+      "subtitle": "悄悄变成小巫师不告诉别人！打羽毛球把手一抬，球拍和弟弟全都飞上天啦！",
+      "author": "小豌豆 & 魔法画师",
+      "cover": "books/secret-wizard-pea/images/cover.webp",
+      "pageCount": 6,
+      "defaultMode": "storybook",
+      "tags": ["巫师魔法", "羽毛球", "姐弟趣事"],
+      "updatedAt": "2026-12-12T16:01:00+05:30"
+    },
+    {
       "id": "chinese-reading-notebook",
       "bookType": "notebook",
       "title": "小豌豆的中国好文章积累本",

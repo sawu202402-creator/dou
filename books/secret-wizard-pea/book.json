@@ -1,0 +1,487 @@
+{
+  "id": "secret-wizard-pea",
+  "bookType": "picture_comic",
+  "title": "小豌豆的秘密小巫师",
+  "titlePinyin": "xiǎo wān dòu de mì mì xiǎo wū shī",
+  "emoji": "🪄",
+  "subtitle": "悄悄变成小巫师不告诉别人！打羽毛球把手一抬，球拍和弟弟全都飞上天啦！",
+  "author": "小豌豆 & 魔法画师",
+  "cover": "books/secret-wizard-pea/images/cover.webp",
+  "artStyleBible": "Warm whimsical children's picture book watercolor and gouache illustration, soft warm-brown storybook ink outlines, sunlit courtyard jade-green lawn, coral-pink, mint-green, lavender-magic violet, and golden starlight palette, Studio Ghibli / European picture book charm, strictly no text/words/letters/Chinese characters/speech bubbles/watermarks. Characters: Xiao Wandou (7yo Chinese girl with two neat hair buns tied with pink ribbons, cream plush bunny-ear headband, pastel coral-pink sporty zip hoodie with a tiny secret silver star pin tucked near collar, mint pleated sports skirt, white sneakers); Little Brother (4yo adorable Chinese toddler boy with short fluffy black hair, sky-blue baseball cap worn backwards, sunny yellow dinosaur t-shirt, denim shorts, red-and-white sneakers); Xiaoyu (8yo cheerful Chinese boy friend with spiky hair, orange sports jersey, blue badminton racket); Qiqi (7yo girl friend with twin braids, yellow hairclips, mint cardigan); Magic Mint Badminton Racket (mint-green and pearl-white sporty badminton racket trailing shimmering golden-lavender sparkles when levitating on its own).",
+  "characters": {
+    "narrator": {
+      "name": "故事姐姐",
+      "emoji": "🪄",
+      "voiceRole": "narrator",
+      "bubbleBg": "#FFF8E7",
+      "bubbleBorder": "#E0A82E",
+      "badgeBg": "#FFEAA7"
+    },
+    "pea": {
+      "name": "小豌豆",
+      "emoji": "🐰",
+      "voiceRole": "pea",
+      "bubbleBg": "#FFF0F6",
+      "bubbleBorder": "#FF7FA5",
+      "badgeBg": "#FFD6E5"
+    },
+    "brother": {
+      "name": "弟弟",
+      "emoji": "🧢",
+      "voiceRole": "star_boy",
+      "bubbleBg": "#FFF9E2",
+      "bubbleBorder": "#F5B841",
+      "badgeBg": "#FFECB3"
+    },
+    "xiaoyu": {
+      "name": "小宇",
+      "emoji": "🏸",
+      "voiceRole": "prince",
+      "bubbleBg": "#EEF6FF",
+      "bubbleBorder": "#4A90E2",
+      "badgeBg": "#D4E8FF"
+    },
+    "qiqi": {
+      "name": "琪琪",
+      "emoji": "🎀",
+      "voiceRole": "fairy",
+      "bubbleBg": "#ECFFF9",
+      "bubbleBorder": "#4ECDC4",
+      "badgeBg": "#C7F9EC"
+    }
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "藏在心底的小巫师秘密",
+      "titlePinyin": "cáng zài xīn dǐ de xiǎo wū shī mì mì",
+      "illustration": "books/secret-wizard-pea/images/p01-1.webp",
+      "storyParagraphs": [
+        {
+          "text": "清晨的阳光照进卧室，小豌豆轻轻张开右手，指尖竟然飘出闪闪发光的紫色魔法星尘！",
+          "pinyin": "qīng chén de yáng guāng zhào jìn wò shì xiǎo wān dòu qīng qīng zhāng kāi yòu shǒu zhǐ jiān jìng rán piāo chū shǎn shǎn fā guāng de zǐ sè mó fǎ xīng chén"
+        },
+        {
+          "text": "她变成了一名真正的秘密小巫师，却拉好珊瑚粉运动衣拉链藏住星星徽章，还对弟弟比了个嘘的手势，决定今天不告诉任何人！",
+          "pinyin": "tā biàn chéng le yì míng zhēn zhèng de mì mì xiǎo wū shī què lā hǎo shān hú fěn yùn dòng yī lā liàn cáng zhù xīng xing huī zhāng hái duì dì di bǐ le gè xū de shǒu shì jué dìng jīn tiān bú gào su rèn hé rén"
+        }
+      ],
+      "comicLayout": "hero-top",
+      "panels": [
+        {
+          "image": "books/secret-wizard-pea/images/p01-1.webp",
+          "caption": "小豌豆的指尖突然冒出神奇的魔法星光！",
+          "captionPinyin": "xiǎo wān dòu de zhǐ jiān tū rán mào chū shén qí de mó fǎ xīng guāng",
+          "stickers": [
+            { "text": "魔法觉醒！✨", "style": "pop-purple", "pos": "top-right", "rotate": -6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "pea",
+              "text": "哇！我居然真的变成小巫师啦！",
+              "pinyin": "wa wǒ jū rán zhēn de biàn chéng xiǎo wū shī la",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p01-2.webp",
+          "caption": "拉上小外套，把巫师秘密偷偷藏起来！",
+          "captionPinyin": "lā shàng xiǎo wài tào bǎ wū shī mì mì tōu tōu cáng qǐ lái",
+          "stickers": [
+            { "text": "嘘——🤫", "style": "pop-pink", "pos": "top-right", "rotate": 6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "pea",
+              "text": "嘘！不能告诉别人我的神奇身份哦！",
+              "pinyin": "xū bù néng gào su bié rén wǒ de shén qí shēn fèn o",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p01-3.webp",
+          "caption": "大家一起到绿油油的小院打羽毛球去！",
+          "captionPinyin": "dà jiā yì qǐ dào lǜ yóu yóu de xiǎo yuàn dǎ yǔ máo qiú qù",
+          "stickers": [
+            { "text": "开打啦！🏸", "style": "pop-mint", "pos": "top-left", "rotate": -5 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "xiaoyu",
+              "text": "小豌豆，快接住我的拿手高远球！",
+              "pinyin": "xiǎo wān dòu kuài jiē zhù wǒ de ná shǒu gāo yuǎn qiú",
+              "side": "left"
+            },
+            {
+              "characterId": "brother",
+              "text": "姐姐加油！我当你的超级啦啦队！",
+              "pinyin": "jiě jie jiā yóu wǒ dāng nǐ de chāo jí lā lā duì",
+              "side": "right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "手往上一抬，球拍飞起来啦",
+      "titlePinyin": "shǒu wǎng shàng yì tái qiú pāi fēi qǐ lái la",
+      "illustration": "books/secret-wizard-pea/images/p02-3.webp",
+      "storyParagraphs": [
+        {
+          "text": "比赛开始啦！小宇用力挥拍，雪白的羽毛球划出一道高高的弧线，眼看就要越过头顶飞出去。",
+          "pinyin": "bǐ sài kāi shǐ la xiǎo yǔ yòng lì huī pāi xuě bái de yǔ máo qiú huà chū yí dào gāo gāo de hú xiàn yǎn kàn jiù yào yuè guò tóu dǐng fēi chū qù"
+        },
+        {
+          "text": "小豌豆下意识把右手往上一抬，奇妙的事情发生了——呼的一声，她的薄荷绿羽毛球拍竟然自己带着金紫星光飞上半空！",
+          "pinyin": "xiǎo wān dòu xià yì shí bǎ yòu shǒu wǎng shàng yì tái qí miào de shì qing fā shēng le hū de yì shēng tā de bò he lǜ yǔ máo qiú pāi jìng rán zì jǐ dài zhe jīn zǐ xīng guāng fēi shàng bàn kōng"
+        }
+      ],
+      "comicLayout": "strip-3",
+      "panels": [
+        {
+          "image": "books/secret-wizard-pea/images/p02-1.webp",
+          "caption": "小宇一记高飞球朝小豌豆飞过来。",
+          "captionPinyin": "xiǎo yǔ yí jì gāo fēi qiú cháo xiǎo wān dòu fēi guò lái",
+          "stickers": [
+            { "text": "咻——💨", "style": "pop-gold", "pos": "top-right", "rotate": 6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "xiaoyu",
+              "text": "哈哈，这颗高球可不好接呀！",
+              "pinyin": "hā hā zhè kē gāo qiú kě bù hǎo jiē ya",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p02-2.webp",
+          "caption": "小豌豆急着去够，右手轻轻往上一抬！",
+          "captionPinyin": "xiǎo wān dòu jí zhe qù gòu yòu shǒu qīng qīng wǎng shàng yì tái",
+          "stickers": [
+            { "text": "呼啦起飞！✨", "style": "pop-purple", "pos": "top-left", "rotate": -6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "pea",
+              "text": "呀，差点够不着——快飞上去接球呀！",
+              "pinyin": "ya chà diǎn gòu bù zháo kuài fēi shàng qù jiē qiú ya",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p02-3.webp",
+          "caption": "球拍挣脱手掌，自己飞到半空中啪地扣杀回去！",
+          "captionPinyin": "qiú pāi zhèng tuō shǒu zhǎng zì jǐ fēi dào bàn kōng zhōng pā de kòu shā huí qù",
+          "stickers": [
+            { "text": "啪！飞拍神技！🏸", "style": "pop-pink", "pos": "top-right", "rotate": 5 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "qiqi",
+              "text": "天哪！球拍怎么没有手拿着也飞起来了？",
+              "pinyin": "tiān na qiú pāi zěn me méi yǒu shǒu ná zhe yě fēi qǐ lái le",
+              "side": "left"
+            },
+            {
+              "characterId": "xiaoyu",
+              "text": "哇塞！这简直像长了一双小翅膀！",
+              "pinyin": "wā sāi zhè jiǎn zhí xiàng zhǎng le yì shuāng xiǎo chì bǎng",
+              "side": "right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "球拍自己和大家打起球来",
+      "titlePinyin": "qiú pāi zì jǐ hé dà jiā dǎ qǐ qiú lái",
+      "illustration": "books/secret-wizard-pea/images/p03-1.webp",
+      "storyParagraphs": [
+        {
+          "text": "没等大家回过神，那把会发光的薄荷绿球拍就在天空左扑右挡，啪啪啪跟小宇和小伙伴们对打起来，球风比冠军还要帅气！",
+          "pinyin": "méi děng dà jiā huí guò shén nà bǎ huì fā guāng de bò he lǜ qiú pāi jiù zài tiān kōng zuǒ pū yòu dǎng pā pā pā gēn xiǎo yǔ hé xiǎo huǒ bàn men duì dǎ qǐ lái qiú fēng bǐ guàn jūn hái yào shuài qì"
+        },
+        {
+          "text": "小豌豆背过手藏住笑意，故意学着大家一起张大嘴巴装作好奇，只有指尖偶尔悄悄抖一抖，指挥球拍转个漂亮圈圈！",
+          "pinyin": "xiǎo wān dòu bèi guò shǒu cáng zhù xiào yì gù yì xué zhe dà jiā yì qǐ zhāng dà zuǐ ba zhuāng zuò hào qí zhǐ yǒu zhǐ jiān ǒu ěr qiāo qiāo dǒu yì dǒu zhǐ huī qiú pāi zhuàn gè piào liang quān quān"
+        }
+      ],
+      "comicLayout": "hero-top",
+      "panels": [
+        {
+          "image": "books/secret-wizard-pea/images/p03-1.webp",
+          "caption": "无人握着的球拍在半空呼啸来回，追着羽毛球猛扣！",
+          "captionPinyin": "wú rén wò zhe de qiú pāi zài bàn kōng hū xiào lái huí zhuī zhe yǔ máo qiú měng kòu",
+          "stickers": [
+            { "text": "嗖嗖啪！⚡", "style": "pop-gold", "pos": "top-right", "rotate": -5 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "xiaoyu",
+              "text": "好快好厉害！这球拍还会自己接吊球呢！",
+              "pinyin": "hǎo kuài hǎo lì hài zhè qiú pāi hái huì zì jǐ jiē diào qiú ne",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p03-2.webp",
+          "caption": "小宇累得东扑西救，琪琪笑得差点跳起来！",
+          "captionPinyin": "xiǎo yǔ lèi de dōng pū xī jiù qí qí xiào de chà diǎn tiào qǐ lái",
+          "stickers": [
+            { "text": "好神呀！🌟", "style": "pop-mint", "pos": "top-right", "rotate": 7 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "qiqi",
+              "text": "哈哈！小宇居然打不过一把自己飞的球拍！",
+              "pinyin": "hā hā xiǎo yǔ jū rán dǎ bú guò yì bǎ zì jǐ fēi de qiú pāi",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p03-3.webp",
+          "caption": "小豌豆躲在袖子后面偷笑，手指头悄悄画了个圆！",
+          "captionPinyin": "xiǎo wān dòu duǒ zài xiù zi hòu miàn tōu xiào shǒu zhǐ tou qiāo qiāo huà le gè yuán",
+          "stickers": [
+            { "text": "嘻嘻！🪄", "style": "pop-pink", "pos": "top-left", "rotate": -6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "pea",
+              "text": "咦，奇怪呀？今天院子里的风怎么这么聪明呢！",
+              "pinyin": "yí qí guài ya jīn tiān yuàn zi lǐ de fēng zěn me zhè me cōng ming ne",
+              "side": "right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "title": "把手再一抬，弟弟也飞上天啦",
+      "titlePinyin": "bǎ shǒu zài yì tái dì di yě fēi shàng tiān la",
+      "illustration": "books/secret-wizard-pea/images/p04-3.webp",
+      "storyParagraphs": [
+        {
+          "text": "小弟弟看着飞来飞去的球拍羡慕极了，迈着小短腿哒哒跑过来，伸出胖乎乎的小胳膊喊着也要摸一摸！",
+          "pinyin": "xiǎo dì di kàn zhe fēi lái fēi qù de qiú pāi xiàn mù jí le mài zhe xiǎo duǎn tuǐ dā dā pǎo guò lái shēn chū pàng hū hū de xiǎo gē bo hǎn zhe yě yào mō yì mō"
+        },
+        {
+          "text": "小豌豆调皮地眨眨眼睛，把手往上一抬——呼啦一下，一圈软绵绵的金紫色云朵星光托起弟弟的小球鞋，把他变成了咯咯直笑的小超人！",
+          "pinyin": "xiǎo wān dòu tiáo pí de zhǎ zhǎ yǎn jing bǎ shǒu wǎng shàng yì tái hū lā yí xià yì quān ruǎn mián mián de jīn zǐ sè yún duǒ xīng guāng tuō qǐ dì di de xiǎo qiú xié bǎ tā biàn chéng le gē gē zhí xiào de xiǎo chāo rén"
+        }
+      ],
+      "comicLayout": "hero-bottom",
+      "panels": [
+        {
+          "image": "books/secret-wizard-pea/images/p04-1.webp",
+          "caption": "弟弟颠儿颠儿跑上草地，仰着头够不着天上的球拍。",
+          "captionPinyin": "dì di diān r diān r pǎo shàng cǎo dì yǎng zhe tóu gòu bù zháo tiān shàng de qiú pāi",
+          "stickers": [
+            { "text": "我也要玩！🧢", "style": "pop-gold", "pos": "top-right", "rotate": 6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "brother",
+              "text": "姐姐快帮我拿一下！我也要跟飞飞球拍玩！",
+              "pinyin": "jiě jie kuài bāng wǒ ná yí xià wǒ yě yào gēn fēi fēi qiú pāi wán",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p04-2.webp",
+          "caption": "小豌豆把手轻轻往上一抬，星光立刻托起小鞋子！",
+          "captionPinyin": "xiǎo wān dòu bǎ shǒu qīng qīng wǎng shàng yì tái xīng guāng lì kè tuō qǐ xiǎo xié zi",
+          "stickers": [
+            { "text": "呼咻飞起来！✨", "style": "pop-purple", "pos": "top-left", "rotate": -7 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "pea",
+              "text": "好呀！那就送你上去跟它并肩飞一会儿吧！",
+              "pinyin": "hǎo ya nà jiù sòng nǐ shàng qù gēn tā bìng jiān fēi yí huì r ba",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p04-3.webp",
+          "caption": "弟弟盘腿坐在半空中哈哈大笑，像在棉花云里游泳！",
+          "captionPinyin": "dì di pán tuǐ zuò zài bàn kōng zhōng hā hā dà xiào xiàng zài mián hua yún lǐ yóu yǒng",
+          "stickers": [
+            { "text": "我在飞咯！☁️", "style": "pop-mint", "pos": "top-right", "rotate": 5 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "brother",
+              "text": "哇哈哈哈！我像小超人一样在云朵里飘起来咯！",
+              "pinyin": "wā hā hā hā wǒ xiàng xiǎo chāo rén yí yàng zài yún duǒ lǐ piāo qǐ lái lo",
+              "side": "left"
+            },
+            {
+              "characterId": "qiqi",
+              "text": "我的天呀！小弟弟怎么也飘在半空中啦？",
+              "pinyin": "wǒ de tiān ya xiǎo dì di zěn me yě piāo zài bàn kōng zhōng la",
+              "side": "right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "title": "大家都围过来问是怎么做到的",
+      "titlePinyin": "dà jiā dōu wéi guò lái wèn shì zěn me zuò dào de",
+      "illustration": "books/secret-wizard-pea/images/p05-1.webp",
+      "storyParagraphs": [
+        {
+          "text": "这下院子里彻底热闹起来啦！小伙伴们全都停下动作围成一圈，仰头看着空中的球拍和弟弟，你一言我一语地问个不停。",
+          "pinyin": "zhè xià yuàn zi lǐ chè dǐ rè nao qǐ lái la xiǎo huǒ bàn men quán dōu tíng xià dòng zuò wéi chéng yì quān yǎng tóu kàn zhe kōng zhōng de qiú pāi hé dì di nǐ yì yán wǒ yì yǔ de wèn gè bù tíng"
+        },
+        {
+          "text": "小豌豆眨眨亮晶晶的大眼睛，轻轻把一根手指竖在嘴边微笑保密，接着慢慢放下手，用柔软的泡泡魔法把弟弟稳稳接回绿草地上。",
+          "pinyin": "xiǎo wān dòu zhǎ zhǎ liàng jīng jīng de dà yǎn jing qīng qīng bǎ yì gēn shǒu zhǐ shù zài zuǐ biān wēi xiào bǎo mì jiē zhe màn màn fàng xià shǒu yòng róu ruǎn de pào pao mó fǎ bǎ dì di wěn wěn jiē huí lǜ cǎo dì shàng"
+        }
+      ],
+      "comicLayout": "hero-top",
+      "panels": [
+        {
+          "image": "books/secret-wizard-pea/images/p05-1.webp",
+          "caption": "小伙伴们惊呆了，全都围上来七嘴八舌地追问！",
+          "captionPinyin": "xiǎo huǒ bàn men jīng dāi le quán dōu wéi shàng lái qī zuǐ bā shé de zhuī wèn",
+          "stickers": [
+            { "text": "怎么做的？！😲", "style": "pop-pink", "pos": "top-right", "rotate": 6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "xiaoyu",
+              "text": "小豌豆！刚才手一抬东西就飞，到底是什么黑科技呀？",
+              "pinyin": "xiǎo wān dòu gāng cái shǒu yì tái dōng xi jiù fēi dào dǐ shì shén me hēi kē jì ya",
+              "side": "left"
+            },
+            {
+              "characterId": "qiqi",
+              "text": "快说快说，你是不是偷偷藏了一位隐形魔法师？",
+              "pinyin": "kuài shuō kuài shuō nǐ shì bú shì tōu tōu cáng le yí wèi yǐn xíng mó fǎ shī",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p05-2.webp",
+          "caption": "小豌豆俏皮地一笑，悄悄把秘密锁在心里！",
+          "captionPinyin": "xiǎo wān dòu qiào pí de yí xiào qiāo qiāo bǎ mì mì suǒ zài xīn lǐ",
+          "stickers": [
+            { "text": "这是秘密！🤫", "style": "pop-purple", "pos": "top-right", "rotate": -6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "pea",
+              "text": "嘿嘿！嘘——说出来可就不灵啦，这是秘密小惊喜！",
+              "pinyin": "hēi hēi xū shuō chū lái kě jiù bù líng la zhè shì mì mì xiǎo jīng xǐ",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p05-3.webp",
+          "caption": "星光泡泡化成软垫，接住弟弟平平安安落地！",
+          "captionPinyin": "xīng guāng pào pao huà chéng ruǎn diàn jiē zhù dì di píng píng ān ān luò dì",
+          "stickers": [
+            { "text": "安全降落！🫧", "style": "pop-mint", "pos": "top-left", "rotate": -5 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "brother",
+              "text": "好软的云朵降落伞呀！姐姐，我还要再飞一次！",
+              "pinyin": "hǎo ruǎn de yún duǒ jiàng luò sǎn ya jiě jie wǒ hái yào zài fēi yí cì",
+              "side": "right"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "title": "夕阳下的七彩星光羽毛球",
+      "titlePinyin": "xī yáng xià de qī cǎi xīng guāng yǔ máo qiú",
+      "illustration": "books/secret-wizard-pea/images/p06-3.webp",
+      "storyParagraphs": [
+        {
+          "text": "太阳公公把院子染成温柔的蜜桃色，小弟弟张开双臂给了小豌豆一个大大熊抱，球拍乖乖躺回草坪长椅旁休息。",
+          "pinyin": "tài yáng gōng gong bǎ yuàn zi rǎn chéng wēn róu de mì táo sè xiǎo dì di zhāng kāi shuāng bì gěi le xiǎo wān dòu yí gè dà dà xióng bào qiú pāi guāi guāi tǎng huí cǎo píng cháng yǐ páng xiū xi"
+        },
+        {
+          "text": "虽然小豌豆没有公开自己小巫师的身份，可她悄悄给每位伙伴分了发光羽毛球，大家在晚霞里划出漫天七彩星光，快乐极了！",
+          "pinyin": "suī rán xiǎo wān dòu méi yǒu gōng kāi zì jǐ xiǎo wū shī de shēn fèn kě tā qiāo qiāo gěi měi wèi huǒ bàn fēn le fā guāng yǔ máo qiú dà jiā zài wǎn xiá lǐ huà chū màn tiān qī cǎi xīng guāng kuài lè jí le"
+        }
+      ],
+      "comicLayout": "hero-bottom",
+      "panels": [
+        {
+          "image": "books/secret-wizard-pea/images/p06-1.webp",
+          "caption": "弟弟抱住姐姐怎么也不肯松手！",
+          "captionPinyin": "dì di bào zhù jiě jie zěn me yě bù kěn sōng shǒu",
+          "stickers": [
+            { "text": "贴贴抱抱！💛", "style": "pop-gold", "pos": "top-right", "rotate": 6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "brother",
+              "text": "嘻嘻！姐姐以后每天都要带我出来玩飞高高！",
+              "pinyin": "xī xī jiě jie yǐ hòu měi tiān dōu yào dài wǒ chū lái wán fēi gāo gāo",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p06-2.webp",
+          "caption": "小豌豆给每人发了一颗会发光的幸运羽毛球！",
+          "captionPinyin": "xiǎo wān dòu gěi měi rén fā le yì kē huì fā guāng de xìng yùn yǔ máo qiú",
+          "stickers": [
+            { "text": "闪亮礼物！🌈", "style": "pop-pink", "pos": "top-left", "rotate": -6 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "pea",
+              "text": "秘密虽然要藏起来，但开心和魔法礼物要一起分享！",
+              "pinyin": "mì mì suī rán yào cáng qǐ lái dàn kāi xīn hé mó fǎ lǐ wù yào yì qǐ fēn xiǎng",
+              "side": "left"
+            }
+          ]
+        },
+        {
+          "image": "books/secret-wizard-pea/images/p06-3.webp",
+          "caption": "彩色的羽毛球轨迹点亮了整个夕阳小院！",
+          "captionPinyin": "cǎi sè de yǔ máo qiú guǐ jì diǎn liàng le zhěng gè xī yáng xiǎo yuàn",
+          "stickers": [
+            { "text": "魔法大合唱！⭐", "style": "pop-purple", "pos": "top-right", "rotate": 5 }
+          ],
+          "bubbles": [
+            {
+              "characterId": "xiaoyu",
+              "text": "哇，接住一颗流星！下次还要一起打球哦！",
+              "pinyin": "wa jiē zhù yì kē liú xīng xià cì hái yào yì qǐ dǎ qiú o",
+              "side": "left"
+            },
+            {
+              "characterId": "pea",
+              "text": "没问题！秘密小巫师随时准备出发！",
+              "pinyin": "méi wèn tí mì mì xiǎo wū shī suí shí zhǔn bèi chū fā",
+              "side": "right"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
