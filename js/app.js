@@ -464,23 +464,29 @@ function prefetchCurrentPage() {
     if (!book || !page || audioEngine.muted) return;
 
     const queue = [];
+    const pushPrefetch = (item) => {
+        if (!item?.text) return;
+        // 克隆声线不提前后台静默预热，避免翻页瞬间挤占硅基流动 RPM 额度影响孩子立即点击朗读
+        if (audioEngine.hasClonedVoice(item.role, item.voiceProfileId)) return;
+        queue.push(item);
+    };
     const narratorProfileId = voiceStudio.resolveVoiceProfileId('narrator', '故事姐姐');
     if (state.mode === 'storybook') {
         for (const p of (page.storyParagraphs || []).slice(0, 2)) {
-            if (p?.text) queue.push({ text: p.text, role: 'narrator', voiceProfileId: narratorProfileId });
+            if (p?.text) pushPrefetch({ text: p.text, role: 'narrator', voiceProfileId: narratorProfileId });
         }
     } else {
         const characters = book.characters || {};
         for (const panel of (page.panels || [])) {
             if (panel.caption && queue.length < 3) {
-                queue.push({ text: panel.caption, role: 'narrator', voiceProfileId: narratorProfileId });
+                pushPrefetch({ text: panel.caption, role: 'narrator', voiceProfileId: narratorProfileId });
             }
             for (const b of (panel.bubbles || [])) {
                 if (queue.length >= 3) break;
                 const ch = characters[b.characterId];
                 const role = ch?.voiceRole || 'narrator';
                 const voiceProfileId = voiceStudio.resolveVoiceProfileId(b.characterId, ch?.name);
-                if (b?.text) queue.push({ text: b.text, role, voiceProfileId });
+                if (b?.text) pushPrefetch({ text: b.text, role, voiceProfileId });
             }
             if (queue.length >= 3) break;
         }

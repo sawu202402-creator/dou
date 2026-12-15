@@ -50,7 +50,8 @@ function detectMimeFromBase64(b64) {
     return 'audio/mpeg';
 }
 
-const TTS_DISK_CACHE_NAME = 'pea-story-tts-v2';
+const TTS_DISK_CACHE_NAME = 'pea-story-tts-v3';
+const LEGACY_TTS_DISK_CACHES = ['pea-story-tts-v2'];
 
 function hashTextKey(str) {
     let h1 = 0x811c9dc5;
@@ -69,6 +70,7 @@ export class StoryAudioEngine {
         this.muted = false;
         this.isSpeaking = false;
         this.lastPlaybackMode = 'idle';
+        this.lastVoiceSource = 'idle';
         this.playbackRate = Math.max(0.75, Math.min(1.25, Number(playbackRate) || 1.0));
         this.onStateChange = typeof onStateChange === 'function' ? onStateChange : () => {};
 
@@ -99,6 +101,11 @@ export class StoryAudioEngine {
         this._zhMaleVoice = null;
         this._initLocalVoices();
         this._bindFirstGestureWarmup();
+        if (this._canUseDiskCache()) {
+            for (const oldName of LEGACY_TTS_DISK_CACHES) {
+                caches.delete(oldName).catch(() => {});
+            }
+        }
     }
 
     _notify() {
@@ -406,11 +413,17 @@ export class StoryAudioEngine {
         this._notify();
     }
 
+    hasClonedVoice(role = 'narrator', voiceProfileId = '') {
+        return this._resolveSpeakerSig(role, voiceProfileId).sig !== 'default';
+    }
+
     async _fetchNeuralTtsBase64(cleanText, role = 'narrator', voiceProfileId = '') {
         if (!cleanText || !this._shouldUseCloudTts()) return '';
         const { speakerId, sig } = this._resolveSpeakerSig(role, voiceProfileId);
+        const expectedClone = sig !== 'default';
         const cacheKey = this._buildCacheKey(role, cleanText, speakerId);
         if (this._ttsMemCache.has(cacheKey)) {
+            this.lastVoiceSource = expectedClone ? 'cloned' : 'neural';
             return this._ttsMemCache.get(cacheKey);
         }
         if (this._inflightTtsMap.has(cacheKey)) {
@@ -418,9 +431,9 @@ export class StoryAudioEngine {
         }
 
         const sendProfileId = Boolean(
-            speakerId && (sig !== 'default' || speakerId === 'pea' || !this._voiceProfilesLoaded)
+            speakerId && (expectedClone || speakerId === 'pea' || !this._voiceProfilesLoaded)
         );
-        const timeoutMs = sig !== 'default' ? 15000 : 7000;
+        const timeoutMs = expectedClone ? 15000 : 7000;
         const reqEpoch = this._cacheEpoch;
         const reqPromise = (async () => {
             const diskHit = await this._readDiskCache(cacheKey);
@@ -428,6 +441,7 @@ export class StoryAudioEngine {
                 if (reqEpoch === this._cacheEpoch) {
                     this._saveToMemCache(cacheKey, diskHit);
                 }
+                this.lastVoiceSource = expectedClone ? 'cloned' : 'neural';
                 return diskHit;
             }
 
@@ -449,7 +463,10 @@ export class StoryAudioEngine {
                 if (res.ok) {
                     const data = await res.json();
                     if (data && data.ok && data.audioBase64) {
-                        if (reqEpoch === this._cacheEpoch) {
+                        const actualSource = data.voiceSource || 'neural';
+                        this.lastVoiceSource = actualSource;
+                        const shouldCache = !expectedClone || actualSource === 'cloned';
+                        if (shouldCache && reqEpoch === this._cacheEpoch) {
                             this._saveToMemCache(cacheKey, data.audioBase64);
                             this._writeDiskCache(cacheKey, data.audioBase64).catch(() => {});
                         }

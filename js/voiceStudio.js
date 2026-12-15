@@ -181,6 +181,7 @@ export class VoiceStudioController {
         this.profiles = {
             pea: this._makeDefaultProfile('pea', { name: '小豌豆', emoji: '🐰', fallbackRole: 'pea' })
         };
+        this.bindings = {};
         this.profile = this.profiles.pea;
         this.characterCatalog = [
             { id: 'pea', name: '小豌豆', emoji: '🐰', fallbackRole: 'pea', isFeatured: true, sampleLines: [] },
@@ -290,11 +291,8 @@ export class VoiceStudioController {
     }
 
     getVoiceSignature(roleId = 'pea') {
-        const p = this.getProfile(roleId);
-        if (p && p.cloneReady) {
-            return `clone-${p.provider}-v${p.version || 1}`;
-        }
-        return 'default';
+        const map = this.getVoiceSignatureMap();
+        return map[sanitizeRoleId(roleId)] || 'default';
     }
 
     getVoiceSignatureMap() {
@@ -304,6 +302,12 @@ export class VoiceStudioController {
                 map[roleId] = `clone-${p.provider}-v${p.version || 1}`;
             }
         }
+        for (const [cid, targetId] of Object.entries(this.bindings || {})) {
+            const targetProf = this.profiles?.[targetId];
+            if (cid && targetProf?.cloneReady && !map[cid]) {
+                map[cid] = `clone-${targetProf.provider}-v${targetProf.version || 1}`;
+            }
+        }
         return map;
     }
 
@@ -311,6 +315,10 @@ export class VoiceStudioController {
         const cleanId = characterId ? sanitizeRoleId(characterId) : '';
         if (cleanId && this.profiles[cleanId]?.cloneReady) {
             return cleanId;
+        }
+        const boundTarget = cleanId ? this.bindings?.[cleanId] : '';
+        if (boundTarget && this.profiles[boundTarget]?.cloneReady) {
+            return boundTarget;
         }
         const cleanName = String(characterName || '').trim();
         if (cleanName) {
@@ -363,6 +371,9 @@ export class VoiceStudioController {
     _applyProfilesPayload(data) {
         if (data.provider && typeof data.provider === 'object') {
             this.providerMeta = { ...this.providerMeta, ...data.provider };
+        }
+        if (data.bindings && typeof data.bindings === 'object') {
+            this.bindings = { ...data.bindings };
         }
         const nextProfiles = { ...this.profiles };
         if (data.profiles && typeof data.profiles === 'object') {
@@ -730,6 +741,13 @@ export class VoiceStudioController {
                         <div class="vs-status-sub" id="vsStatusSub">选一张下面的小卡片，点击「开始念 10~15 秒」大声读出来就可以啦～</div>
                     </section>
 
+                    <section class="vs-bind-card" id="vsBindCard" hidden>
+                        <div class="vs-bind-head">
+                            <span class="vs-bind-label" id="vsBindLabel">🎭 或直接套用已录好的真声音：</span>
+                        </div>
+                        <div class="vs-bind-chips" id="vsBindChips"></div>
+                    </section>
+
                     <section class="vs-studio-card">
                         <div class="vs-section-head">
                             <span class="vs-step-pill">第 1 步</span>
@@ -811,6 +829,9 @@ export class VoiceStudioController {
             providerPill: overlay.querySelector('#vsProviderPill'),
             statusTitle: overlay.querySelector('#vsStatusTitle'),
             statusSub: overlay.querySelector('#vsStatusSub'),
+            bindCard: overlay.querySelector('#vsBindCard'),
+            bindLabel: overlay.querySelector('#vsBindLabel'),
+            bindChips: overlay.querySelector('#vsBindChips'),
             promptTabs: overlay.querySelector('#vsPromptTabs'),
             promptCard: overlay.querySelector('#vsPromptCard'),
             levelFill: overlay.querySelector('#vsLevelFill'),
@@ -937,10 +958,12 @@ export class VoiceStudioController {
 
         const chipsHtml = visible.map((c) => {
             const prof = this.profiles[c.id];
+            const boundTarget = this.bindings?.[c.id];
+            const boundProf = (!prof?.hasSample && boundTarget) ? this.profiles[boundTarget] : null;
             const activeCls = c.id === this.activeRoleId ? ' is-active' : '';
-            const dotCls = prof?.cloneReady
+            const dotCls = (prof?.cloneReady || boundProf?.cloneReady)
                 ? 'is-ready'
-                : ((prof?.hasSample || prof?.overrideVoiceConfigured) ? 'is-saved' : '');
+                : ((prof?.hasSample || prof?.overrideVoiceConfigured || boundProf?.hasSample) ? 'is-saved' : '');
             return `
                 <button type="button" class="vs-char-chip${activeCls}" data-char-id="${escapeHtml(c.id)}">
                     <span>${escapeHtml(c.emoji || '🎙️')}</span>
@@ -1076,6 +1099,12 @@ export class VoiceStudioController {
         const title = this.dom.statusTitle;
         const sub = this.dom.statusSub;
 
+        const hasOwnSample = Boolean(p.hasSample || (p.role === 'pea' && p.overrideVoiceConfigured));
+        const boundTargetId = (!hasOwnSample && this.bindings?.[this.activeRoleId]) || '';
+        const boundTargetProf = boundTargetId ? this.profiles?.[boundTargetId] : null;
+        const boundTargetMeta = boundTargetId ? this._findCharacterMeta(boundTargetId) : null;
+        const hasBoundVoice = Boolean(boundTargetProf && (boundTargetProf.hasSample || (boundTargetId === 'pea' && boundTargetProf.overrideVoiceConfigured)));
+
         pill.textContent = p.providerConfigured
             ? `${p.providerLabel || p.provider} · 密钥已配好`
             : `${p.providerLabel || p.provider} · 待填 Key`;
@@ -1084,7 +1113,18 @@ export class VoiceStudioController {
             this.dom.statusCard.dataset.state = 'ready';
             badge.textContent = `✨ ${emoji} ${name}声线生效中`;
             title.textContent = `${name}的专属 AI 声音已经全书开启！`;
-            sub.textContent = `所有过去与未来的故事书里，遇到「${name}」开口都会用这段真实好听的声音读出来哦！`;
+            sub.textContent = `所有过去与未来的故事书里，遇到「${name}」开口都会用这段真实好听的声音读出来哦！（漫画点气泡直接播，若想让绘本旁白也用此声线，点上方「🪄 故事姐姐」套用即可）`;
+        } else if (hasBoundVoice) {
+            const tName = boundTargetMeta?.name || boundTargetProf.displayName || boundTargetId;
+            const tEmoji = boundTargetMeta?.emoji || boundTargetProf.emoji || '🎙️';
+            this.dom.statusCard.dataset.state = boundTargetProf.cloneReady ? 'ready' : 'paused';
+            badge.textContent = boundTargetProf.cloneReady
+                ? `✨ 已套用 ${tEmoji} ${tName} 真声`
+                : `⏸️ ${tEmoji} ${tName} 声线已暂停`;
+            title.textContent = `「${name}」正在使用【${tEmoji} ${tName}】的专属声音！`;
+            sub.textContent = boundTargetProf.cloneReady
+                ? `故事书里遇到「${name}」说话时，会自动使用「${tName}」录好的真实声音来读哦～`
+                : `目前「${tName}」的专属声线处于暂停状态，切到「${tName}」打开开关后立即恢复！`;
         } else if (p.hasSample && !p.providerConfigured) {
             this.dom.statusCard.dataset.state = 'pending_key';
             badge.textContent = `☁️ ${emoji} ${name}原声已存 · 待填 Key`;
@@ -1101,7 +1141,45 @@ export class VoiceStudioController {
             title.textContent = `还没录制【${emoji} ${name}】的声音样本哦`;
             sub.textContent = p.role === 'pea'
                 ? '挑一段话自然大声念 10~15 秒，以后每一本新书里的小豌豆都是你的声音！'
-                : `请${name}或小伙伴对着话筒自然念 10~15 秒，以后所有故事书里的「${name}」都会是TA的声音！`;
+                : `请${name}或小伙伴对着话筒自然念 10~15 秒，也可以直接在下面套用已录好的声音！`;
+        }
+
+        if (this.dom.bindCard && this.dom.bindChips) {
+            const otherRecorded = Object.values(this.profiles || {}).filter(
+                (prof) => prof && prof.role !== this.activeRoleId && (prof.hasSample || (prof.role === 'pea' && prof.overrideVoiceConfigured))
+            );
+            const showBind = !hasOwnSample && otherRecorded.length > 0;
+            this.dom.bindCard.hidden = !showBind;
+            if (showBind) {
+                if (this.dom.bindLabel) {
+                    this.dom.bindLabel.textContent = `🎭 或让「${name}」直接套用已录好的真声音：`;
+                }
+                const bindChipsHtml = otherRecorded.map((prof) => {
+                    const m = this._findCharacterMeta(prof.role);
+                    const isBound = boundTargetId === prof.role;
+                    return `<button type="button" class="vs-bind-chip ${isBound ? 'is-active' : ''}" data-bind-target="${escapeHtml(prof.role)}">${escapeHtml(m.emoji || prof.emoji || '🎙️')} ${escapeHtml(m.name || prof.displayName || prof.role)}${isBound ? ' ✓' : ''}</button>`;
+                }).join('');
+                const testBoundHtml = hasBoundVoice
+                    ? `<button type="button" id="vsTestBoundBtn" class="vs-bind-test-btn">🧪 试听套用效果</button>`
+                    : '';
+                const clearBindHtml = boundTargetId
+                    ? `<button type="button" id="vsClearBindBtn" class="vs-bind-clear">取消套用</button>`
+                    : '';
+                this.dom.bindChips.innerHTML = bindChipsHtml + testBoundHtml + clearBindHtml;
+                this.dom.bindChips.querySelectorAll('.vs-bind-chip[data-bind-target]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const targetId = btn.getAttribute('data-bind-target') || '';
+                        this.bindCharacterVoice(this.activeRoleId, targetId === boundTargetId ? '' : targetId);
+                    });
+                });
+                this.dom.bindChips.querySelector('#vsTestBoundBtn')?.addEventListener('click', () => {
+                    this.audioEngine?.unlockInGesture?.();
+                    this.testClonedVoice();
+                });
+                this.dom.bindChips.querySelector('#vsClearBindBtn')?.addEventListener('click', () => {
+                    this.bindCharacterVoice(this.activeRoleId, '');
+                });
+            }
         }
 
         if (this.dom.saveBtn) {
@@ -1457,12 +1535,52 @@ export class VoiceStudioController {
         return false;
     }
 
+    async bindCharacterVoice(roleId = this.activeRoleId, targetRoleId = '') {
+        const sourceRole = sanitizeRoleId(roleId || this.activeRoleId);
+        const cleanTarget = targetRoleId ? sanitizeRoleId(targetRoleId) : '';
+        const charMeta = this._findCharacterMeta(sourceRole);
+        try {
+            const res = await fetch('/api/voice-profile/bind', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role: sourceRole, targetRole: cleanTarget })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data?.ok && data.bindings) {
+                this.bindings = { ...data.bindings };
+                this.audioEngine?.setVoiceSignatures?.(this.getVoiceSignatureMap(), { loaded: true });
+                this._renderCharacterPicker();
+                this._renderProfileState();
+                this.onProfileChange(this.getSummary());
+                if (cleanTarget && cleanTarget !== sourceRole) {
+                    const targetMeta = this._findCharacterMeta(cleanTarget);
+                    if (this.dom.statusHint) {
+                        this.dom.statusHint.textContent = `🎭 太好啦！已把【${charMeta.name}】套用成【${targetMeta.emoji} ${targetMeta.name}】的真声音，故事书里会用TA的声音说台词哦！`;
+                    }
+                } else if (this.dom.statusHint) {
+                    this.dom.statusHint.textContent = `🔄 已取消【${charMeta.name}】的声线套用，恢复默认 AI 声线～`;
+                }
+                return true;
+            }
+        } catch (_) {}
+        if (this.dom.statusHint) {
+            this.dom.statusHint.textContent = '⚠️ 套用声线时网络开小差啦，稍后再试一次吧～';
+        }
+        return false;
+    }
+
     async testClonedVoice() {
         if (this.isTesting) return null;
         const targetRole = this.activeRoleId;
         const charMeta = this._findCharacterMeta(targetRole);
+        const ownProf = this.getProfile(targetRole);
+        const hasOwn = Boolean(ownProf.hasSample || (targetRole === 'pea' && ownProf.overrideVoiceConfigured));
+        const boundTarget = !hasOwn ? (this.bindings?.[targetRole] || '') : '';
+        const effectiveRole = boundTarget || targetRole;
         this.isTesting = true;
         if (this.dom.testCloneBtn) this.dom.testCloneBtn.disabled = true;
+        const boundTestBtn = this.dom.bindChips?.querySelector('#vsTestBoundBtn');
+        if (boundTestBtn) boundTestBtn.disabled = true;
         this.dom.statusHint.textContent = `🧪 正在呼叫 AI 声线克隆试听【${charMeta.name}】…`;
 
         try {
@@ -1473,25 +1591,26 @@ export class VoiceStudioController {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    role: targetRole,
+                    role: effectiveRole,
                     displayName: charMeta.name,
                     fallbackRole: charMeta.fallbackRole,
                     text: sampleText
                 })
             });
             const data = await res.json().catch(() => ({}));
-            if (data?.profile) {
+            if (data?.profile && !boundTarget) {
                 this._applyProfile(data.profile);
             }
             if (data?.message) {
                 this.dom.statusHint.textContent = data.message;
             }
             if (data?.audioBase64) {
+                const cacheText = data.mode === 'cloned' ? sampleText : '';
                 await this.audioEngine?.playBase64Audio?.(
                     data.audioBase64,
-                    sampleText,
+                    cacheText,
                     charMeta.fallbackRole || 'narrator',
-                    { voiceProfileId: targetRole }
+                    { voiceProfileId: effectiveRole }
                 );
             }
             return data;
@@ -1501,6 +1620,7 @@ export class VoiceStudioController {
         } finally {
             this.isTesting = false;
             if (this.dom.testCloneBtn) this.dom.testCloneBtn.disabled = false;
+            if (boundTestBtn) boundTestBtn.disabled = false;
         }
     }
 
@@ -1515,6 +1635,9 @@ export class VoiceStudioController {
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok && data?.ok && data.profile) {
+                if (data.bindings && typeof data.bindings === 'object') {
+                    this.bindings = { ...data.bindings };
+                }
                 this._applyProfile({
                     ...data.profile,
                     displayName: charMeta.name,

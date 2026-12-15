@@ -642,6 +642,79 @@
     color: var(--ink-brown);
 }
 
+.vs-bind-card {
+    padding: 10px 13px;
+    border-radius: 16px;
+    background: #F6FFFC;
+    border: 1.5px dashed #8CE2D6;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vs-bind-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vs-bind-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #0E695F;
+}
+
+.vs-bind-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.vs-bind-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1.5px solid #96E3D7;
+    background: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink-brown);
+}
+
+.vs-bind-chip.is-active {
+    background: #149688;
+    border-color: #149688;
+    color: #FFFFFF;
+    box-shadow: 0 2px 0 #0C695F;
+}
+
+.vs-bind-clear,
+.vs-bind-test-btn {
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.vs-bind-test-btn {
+    background: #E2FAF6;
+    border: 1.5px solid #75DACD;
+    color: #116D64;
+}
+
+.vs-bind-clear {
+    background: #F4EFE6;
+    border: 1.5px solid #D9C7B0;
+    color: var(--ink-soft);
+}
+
 @media (max-width: 640px) {
     .vs-modal {
         width: 100%;

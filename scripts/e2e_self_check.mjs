@@ -75,6 +75,8 @@ function startLocalServer() {
     const mailboxLog = { transcribeCalls: 0, wishCalls: 0, replyCalls: 0, patrolPostCalls: 0, dispatchCalls: 0, lastWhisperHints: '' };
     let dispatchRequestedAt = 0;
     const voiceSampleMap = new Map();
+    const voiceBindings = {};
+    let forceTtsFallback = false;
     const voiceProviderCfg = {
         provider: 'siliconflow',
         providerLabel: '硅基流动 SiliconFlow (CosyVoice2)',
@@ -154,9 +156,22 @@ function startLocalServer() {
                         ok: true,
                         provider: voiceProviderCfg,
                         profiles,
+                        bindings: voiceBindings,
                         activeCount: list.filter((p) => p.cloneReady).length,
                         sampleCount: list.filter((p) => p.hasSample).length
                     }));
+                    return;
+                }
+                if (req.method === 'POST' && urlPath === '/api/voice-profile/bind') {
+                    const sourceRole = String(body.role || '').trim();
+                    const targetRole = String(body.targetRole || '').trim();
+                    if (!targetRole || targetRole === sourceRole) {
+                        delete voiceBindings[sourceRole];
+                    } else {
+                        voiceBindings[sourceRole] = targetRole;
+                    }
+                    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+                    res.end(JSON.stringify({ ok: true, role: sourceRole, targetRole, bindings: voiceBindings }));
                     return;
                 }
                 if (req.method === 'GET' && urlPath === '/api/voice-profile') {
@@ -235,6 +250,10 @@ function startLocalServer() {
                 if (req.method === 'POST' && urlPath === '/api/voice-profile/delete') {
                     const targetRole = String(body.role || qRole || 'pea').trim() || 'pea';
                     voiceSampleMap.delete(targetRole);
+                    delete voiceBindings[targetRole];
+                    for (const [k, v] of Object.entries(voiceBindings)) {
+                        if (v === targetRole) delete voiceBindings[k];
+                    }
                     const prev = buildVoiceProfileObj(targetRole);
                     voiceProfileMap.set(targetRole, {
                         ...prev,
@@ -244,7 +263,7 @@ function startLocalServer() {
                         cloneReady: false
                     });
                     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-                    res.end(JSON.stringify({ ok: true, profile: buildVoiceProfileObj(targetRole) }));
+                    res.end(JSON.stringify({ ok: true, profile: buildVoiceProfileObj(targetRole), bindings: voiceBindings }));
                     return;
                 }
                 if (req.method === 'POST' && urlPath === '/api/voice-profile/config') {
@@ -263,15 +282,29 @@ function startLocalServer() {
             return;
         }
 
+        if (urlPath === '/__test/force-tts-fallback') {
+            forceTtsFallback = parsedReqUrl.searchParams.get('on') === '1';
+            res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+            res.end(JSON.stringify({ ok: true, forceTtsFallback }));
+            return;
+        }
+
         if (urlPath === '/api/tts' && req.method === 'POST') {
             let bodyRaw = '';
             req.on('data', (chunk) => { bodyRaw += chunk.toString(); });
             req.on('end', () => {
                 const parsed = bodyRaw ? JSON.parse(bodyRaw) : {};
                 const reqRole = String(parsed.role || 'narrator');
-                const reqProfileId = String(parsed.voiceProfileId || (reqRole === 'pea' ? 'pea' : '')).trim();
+                const rawProfileId = String(parsed.voiceProfileId || (reqRole === 'pea' ? 'pea' : '')).trim();
+                const ownProf = rawProfileId ? buildVoiceProfileObj(rawProfileId) : null;
+                const reqProfileId = (ownProf && ownProf.hasSample)
+                    ? rawProfileId
+                    : (voiceBindings[rawProfileId] || rawProfileId);
                 const prof = reqProfileId ? buildVoiceProfileObj(reqProfileId) : null;
-                const voiceSource = (prof && prof.cloneReady) ? 'cloned' : 'neural';
+                let voiceSource = (prof && prof.cloneReady) ? 'cloned' : 'neural';
+                if (voiceSource === 'cloned' && forceTtsFallback) {
+                    voiceSource = 'neural';
+                }
                 ttsLog.push({
                     text: String(parsed.text || ''),
                     role: reqRole,
@@ -805,6 +838,13 @@ async function main() {
         await waitFor(`document.getElementById('vsDraftActions').hidden === false`, 2000, 'lele mock record stop');
         await evalJs(`document.getElementById('vsSaveBtn').click()`);
         await waitFor(`window.__PEA_STORY_HOUSE__.voiceStudio.getSummary().activeCount === 3`, 4000, '3 cloned voices active');
+
+        // 选中《小豌豆的秘密小巫师》中的「弟弟」并 1 键套用已录好的「乐乐」真声音
+        await waitFor(`Boolean(document.querySelector('.vs-char-chip[data-char-id="brother"]'))`, 3000, 'brother chip present');
+        await evalJs(`document.querySelector('.vs-char-chip[data-char-id="brother"]').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.voiceStudio.activeRoleId === 'brother' && document.getElementById('vsBindCard').hidden === false`, 3000, 'brother bind card shown');
+        await evalJs(`document.querySelector('.vs-bind-chip[data-bind-target^="friend_"]').click()`);
+        await waitFor(`Boolean(window.__PEA_STORY_HOUSE__.voiceStudio.bindings.brother?.startsWith('friend_')) && document.getElementById('vsStatusTitle').textContent.includes('乐乐')`, 3000, 'bind brother to lele');
         assert.equal(await evalJs(`document.documentElement.scrollWidth <= window.innerWidth`), true, '分屏多角色我的声音弹窗存在横向溢出');
         await saveScreenshot(cdp, sessionId, '10-split-voice-studio-multi.png');
 
@@ -813,7 +853,7 @@ async function main() {
         const shelfVoiceText = await evalJs(`document.getElementById('btn-shelf-voice-studio')?.textContent || ''`);
         assert.ok(shelfVoiceText.includes('3 个专属声音生效中'), `书架声音按钮应更新为 3 个专属声音生效状态，实际: ${shelfVoiceText}`);
 
-        // 在《小豌豆和烟烟的踏浪奇遇》漫画页验证朋友真声自动生效 + 未录角色一键点徽章开录
+        // 在《小豌豆和烟烟的踏浪奇遇》漫画页验证朋友真声自动生效 + 限流降级不污染缓存 + 未录角色一键点徽章开录
         await evalJs(`document.querySelector('.book-card[data-book-id="yanyan-sea-wave-adventure"]').click()`);
         await waitFor(`window.__PEA_STORY_HOUSE__.getState().view === 'reader' && window.__PEA_STORY_HOUSE__.getState().currentBookId === 'yanyan-sea-wave-adventure'`, 4000, 'open yanyan book');
         await evalJs(`document.getElementById('btn-mode-comic').click()`);
@@ -828,6 +868,24 @@ async function main() {
         await waitFor(`window.__PEA_STORY_HOUSE__.audioEngine.lastPlaybackMode === 'neural-mp3'`, 3000, 'yanyan cloned bubble playback');
         assert.ok(ttsLog.some((t) => t.role === 'fairy' && t.voiceProfileId === 'yanyan' && t.voiceSource === 'cloned'), '点击烟烟气泡应携 voiceProfileId=yanyan 并命中 cloned 真声');
 
+        // 验证短暂限流返回 neural 降级音时绝不写入克隆缓存（恢复后无需清缓存即可重新拿到 cloned 真声）
+        await fetch(`${origin}/__test/force-tts-fallback?on=1`);
+        ttsLog.length = 0;
+        await evalJs(`document.querySelector('.comic-bubble[data-character="pea"]').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.audioEngine.lastPlaybackMode === 'neural-mp3' && !window.__PEA_STORY_HOUSE__.audioEngine.isSpeaking`, 3000, 'pea transient fallback');
+        assert.equal(ttsLog.some((t) => t.voiceSource === 'neural' && t.voiceProfileId === 'pea'), true, '降级期间应播报 neural 兜底');
+
+        await fetch(`${origin}/__test/force-tts-fallback?on=0`);
+        ttsLog.length = 0;
+        await evalJs(`document.querySelector('.comic-bubble[data-character="pea"]').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.audioEngine.lastPlaybackMode === 'neural-mp3' && !window.__PEA_STORY_HOUSE__.audioEngine.isSpeaking`, 3000, 'pea recovers cloned after fallback');
+        assert.equal(ttsLog.some((t) => t.voiceSource === 'cloned' && t.voiceProfileId === 'pea'), true, '降级音频未污染缓存，限流恢复后立刻拿回 cloned 真声');
+
+        ttsLog.length = 0;
+        await evalJs(`document.querySelector('.comic-bubble[data-character="pea"]').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.audioEngine.lastPlaybackMode === 'neural-mp3' && !window.__PEA_STORY_HOUSE__.audioEngine.isSpeaking`, 3000, 'pea cached cloned playback');
+        assert.equal(ttsLog.filter((t) => t.voiceProfileId === 'pea').length, 0, `真正拿到 cloned 音频后才写入缓存，二次点击 pea 不应再请求后端，实际 ttsLog=${JSON.stringify(ttsLog)}`);
+
         await evalJs(`window.__PEA_STORY_HOUSE__.audioEngine.clearCache()`);
         ttsLog.length = 0;
         await evalJs(`document.querySelector('.comic-bubble[data-character="seagull"]').click()`);
@@ -841,6 +899,20 @@ async function main() {
         await waitFor(`document.getElementById('voiceStudioOverlay').hidden === true`, 2000, 'close seagull voice studio');
         await evalJs(`document.getElementById('btn-back-shelf').click()`);
         await waitFor(`window.__PEA_STORY_HOUSE__.getState().view === 'shelf'`, 3000, 'return to shelf after yanyan check');
+
+        // 验证《小豌豆的秘密小巫师》里「弟弟」套用「乐乐」声线生效
+        await evalJs(`document.querySelector('.book-card[data-book-id="secret-wizard-pea"]').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.getState().view === 'reader' && window.__PEA_STORY_HOUSE__.getState().currentBookId === 'secret-wizard-pea'`, 4000, 'open secret-wizard-pea');
+        await evalJs(`document.getElementById('btn-mode-comic').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.getState().mode === 'comic' && Boolean(document.querySelector('.cast-pill-btn[data-char-id="brother"]'))`, 4000, 'wizard comic mode');
+        assert.equal(await evalJs(`document.querySelector('.cast-pill-btn[data-char-id="brother"]').classList.contains('is-cloned')`), true, '套用真声后的弟弟徽章应显示已录');
+        await evalJs(`window.__PEA_STORY_HOUSE__.audioEngine.clearCache()`);
+        ttsLog.length = 0;
+        await evalJs(`document.querySelector('.comic-bubble[data-character="brother"]').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.audioEngine.lastPlaybackMode === 'neural-mp3'`, 3000, 'bound brother cloned bubble playback');
+        assert.ok(ttsLog.some((t) => t.voiceProfileId?.startsWith('friend_') && t.voiceSource === 'cloned'), '点击已套用真声的弟弟气泡应命中乐乐的 cloned 声线');
+        await evalJs(`document.getElementById('btn-back-shelf').click()`);
+        await waitFor(`window.__PEA_STORY_HOUSE__.getState().view === 'shelf'`, 3000, 'return to shelf after wizard bind check');
 
         // 验证重复点击 sendWish() 防抖、同文本 800ms 播放去重
         const prevWishCount = mailboxLog.wishCalls;

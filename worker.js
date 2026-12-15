@@ -560,18 +560,55 @@ export class StoryMailboxDO extends DurableObject {
         };
     }
 
-    _updateVoiceSyncMetadata(role, { provider = "", providerVoiceId = "", syncedAt = 0, lastError = "" } = {}) {
+    _updateVoiceSyncMetadata(role, { provider, providerVoiceId, syncedAt, lastError = "" } = {}) {
         const cleanRole = sanitizeVoiceRole(role);
-        this.ctx.storage.sql.exec(
-            `UPDATE voice_profiles
-             SET provider = ?, provider_voice_id = ?, provider_synced_at = ?, last_error = ?
-             WHERE role = ?`,
-            cleanStr(provider, 40),
-            cleanStr(providerVoiceId, 260),
-            Number(syncedAt) || 0,
-            cleanStr(lastError, 260),
-            cleanRole
-        );
+        if (providerVoiceId !== undefined) {
+            this.ctx.storage.sql.exec(
+                `UPDATE voice_profiles
+                 SET provider = ?, provider_voice_id = ?, provider_synced_at = ?, last_error = ?
+                 WHERE role = ?`,
+                cleanStr(provider, 40),
+                cleanStr(providerVoiceId, 260),
+                Number(syncedAt) || 0,
+                cleanStr(lastError, 260),
+                cleanRole
+            );
+        } else {
+            this.ctx.storage.sql.exec(
+                `UPDATE voice_profiles SET last_error = ? WHERE role = ?`,
+                cleanStr(lastError, 260),
+                cleanRole
+            );
+        }
+    }
+
+    _getVoiceBindings() {
+        const raw = safeParseJson(this._getSetting("voice_bindings", "{}").value);
+        if (!raw || typeof raw !== "object") return {};
+        const clean = {};
+        for (const [k, v] of Object.entries(raw)) {
+            if (!k || !v) continue;
+            const sk = sanitizeVoiceRole(k);
+            const sv = sanitizeVoiceRole(v);
+            if (sk && sv && sk !== sv) {
+                clean[sk] = sv;
+            }
+        }
+        return clean;
+    }
+
+    _setVoiceBindings(nextMap = {}) {
+        const clean = {};
+        for (const [k, v] of Object.entries(nextMap || {}).slice(0, 60)) {
+            if (!k || !v) continue;
+            const sk = sanitizeVoiceRole(k);
+            const sv = sanitizeVoiceRole(v);
+            if (sk && sv && sk !== sv) {
+                clean[sk] = sv;
+            }
+        }
+        this._setSetting("voice_bindings", JSON.stringify(clean), Date.now());
+        return clean;
     }
 
     _getSetting(key, defaultValue = "") {
@@ -993,6 +1030,7 @@ export class StoryMailboxDO extends DurableObject {
                             overrideVoiceConfigured: Boolean(vc.overrideVoiceId)
                         },
                         profiles,
+                        bindings: this._getVoiceBindings(),
                         activeCount,
                         sampleCount
                     });
@@ -1022,15 +1060,31 @@ export class StoryMailboxDO extends DurableObject {
                     if (request.headers.get("X-Internal-Worker") !== "pea-internal") {
                         return jsonResponse({ ok: false, error: "forbidden" }, 403);
                     }
-                    const row = this._getVoiceProfileRow(role);
+                    let resolvedRole = role;
+                    let row = this._getVoiceProfileRow(resolvedRole);
                     const vc = this._getEffectiveVoiceCloneConfig();
-                    const effectiveOverride = role === "pea" ? vc.overrideVoiceId : "";
-                    const hasSample = Boolean(row && cleanStr(row.sample_audio_b64, 32));
+                    let hasSample = Boolean(row && cleanStr(row.sample_audio_b64, 32));
+                    const ownOverride = resolvedRole === "pea" ? vc.overrideVoiceId : "";
+                    if (!hasSample && !ownOverride) {
+                        const boundTarget = this._getVoiceBindings()[role];
+                        if (boundTarget && boundTarget !== role) {
+                            const boundRow = this._getVoiceProfileRow(boundTarget);
+                            const boundHasSample = Boolean(boundRow && cleanStr(boundRow.sample_audio_b64, 32));
+                            const boundOverride = boundTarget === "pea" ? vc.overrideVoiceId : "";
+                            if (boundHasSample || boundOverride) {
+                                resolvedRole = boundTarget;
+                                row = boundRow;
+                                hasSample = boundHasSample;
+                            }
+                        }
+                    }
+                    const effectiveOverride = resolvedRole === "pea" ? vc.overrideVoiceId : "";
                     const enabled = row ? Number(row.enabled) !== 0 : Boolean(effectiveOverride);
                     return jsonResponse({
                         ok: true,
                         role,
-                        displayName: cleanStr(row?.display_name, 32) || (role === "pea" ? "小豌豆" : ""),
+                        resolvedRole,
+                        displayName: cleanStr(row?.display_name, 32) || (resolvedRole === "pea" ? "小豌豆" : ""),
                         fallbackRole: cleanStr(row?.fallback_role, 32) || (ROLE_NEURAL_VOICES[role] ? role : "narrator"),
                         hasSample,
                         sampleAudioB64: hasSample ? row.sample_audio_b64 : "",
@@ -1040,11 +1094,38 @@ export class StoryMailboxDO extends DurableObject {
                         version: row ? Number(row.version) || 1 : 0,
                         provider: row ? cleanStr(row.provider, 40) : "",
                         providerVoiceId: row ? cleanStr(row.provider_voice_id, 260) : "",
+                        lastError: row ? cleanStr(row.last_error, 260) : "",
                         effectiveConfig: {
                             ...vc,
                             overrideVoiceId: effectiveOverride
                         }
                     });
+                }
+
+                if (request.method === "POST" && path === "/api/voice-profile/bind") {
+                    const body = await request.json().catch(() => ({}));
+                    const sourceRole = body.role ? sanitizeVoiceRole(body.role) : "";
+                    const rawTarget = String(body.targetRole || "").trim();
+                    const targetRole = rawTarget ? sanitizeVoiceRole(rawTarget) : "";
+                    if (!sourceRole) {
+                        return jsonResponse({ ok: false, error: "invalid_role" }, 400);
+                    }
+                    const bindings = this._getVoiceBindings();
+                    if (!targetRole || targetRole === sourceRole) {
+                        delete bindings[sourceRole];
+                        const saved = this._setVoiceBindings(bindings);
+                        return jsonResponse({ ok: true, role: sourceRole, targetRole: "", bindings: saved });
+                    }
+                    const targetRow = this._getVoiceProfileRow(targetRole);
+                    const vc = this._getEffectiveVoiceCloneConfig();
+                    const targetHasSample = Boolean(targetRow && cleanStr(targetRow.sample_audio_b64, 32));
+                    const targetHasOverride = targetRole === "pea" && Boolean(vc.overrideVoiceId);
+                    if (!targetHasSample && !targetHasOverride) {
+                        return jsonResponse({ ok: false, error: "target_voice_not_found" }, 404);
+                    }
+                    bindings[sourceRole] = targetRole;
+                    const saved = this._setVoiceBindings(bindings);
+                    return jsonResponse({ ok: true, role: sourceRole, targetRole, bindings: saved });
                 }
 
                 if (request.method === "POST" && path === "/api/voice-profile/config") {
@@ -1120,12 +1201,13 @@ export class StoryMailboxDO extends DurableObject {
                     }
                     const body = await request.json().catch(() => ({}));
                     const syncRole = sanitizeVoiceRole(body.role || role);
-                    this._updateVoiceSyncMetadata(syncRole, {
-                        provider: body.provider || "",
-                        providerVoiceId: body.providerVoiceId || "",
-                        syncedAt: Number(body.syncedAt) || 0,
-                        lastError: body.lastError || ""
-                    });
+                    const meta = { lastError: body.lastError ?? "" };
+                    if (body.providerVoiceId !== undefined) {
+                        meta.provider = body.provider || "";
+                        meta.providerVoiceId = body.providerVoiceId;
+                        meta.syncedAt = body.syncedAt;
+                    }
+                    this._updateVoiceSyncMetadata(syncRole, meta);
                     return jsonResponse({ ok: true });
                 }
 
@@ -1238,20 +1320,48 @@ export class StoryMailboxDO extends DurableObject {
                     const body = await request.json().catch(() => ({}));
                     const targetRole = sanitizeVoiceRole(body.role || role);
                     this.ctx.storage.sql.exec(`DELETE FROM voice_profiles WHERE role = ?`, targetRole);
-                    return jsonResponse({ ok: true, profile: this._formatPublicVoiceProfile(null, targetRole) });
+                    const bindings = this._getVoiceBindings();
+                    let bindingsChanged = false;
+                    if (bindings[targetRole]) {
+                        delete bindings[targetRole];
+                        bindingsChanged = true;
+                    }
+                    for (const [k, v] of Object.entries(bindings)) {
+                        if (v === targetRole) {
+                            delete bindings[k];
+                            bindingsChanged = true;
+                        }
+                    }
+                    if (bindingsChanged) this._setVoiceBindings(bindings);
+                    return jsonResponse({ ok: true, profile: this._formatPublicVoiceProfile(null, targetRole), bindings });
                 }
 
                 if (request.method === "POST" && path === "/api/voice-profile/test") {
                     const body = await request.json().catch(() => ({}));
                     const targetRole = sanitizeVoiceRole(body.role || role);
-                    const row = this._getVoiceProfileRow(targetRole);
+                    let synthRole = targetRole;
+                    let row = this._getVoiceProfileRow(synthRole);
+                    const vc = this._getEffectiveVoiceCloneConfig();
+                    let hasSample = Boolean(row && cleanStr(row.sample_audio_b64, 32));
+                    const ownOverride = synthRole === "pea" ? vc.overrideVoiceId : "";
+                    if (!hasSample && !ownOverride) {
+                        const boundTarget = this._getVoiceBindings()[targetRole];
+                        if (boundTarget && boundTarget !== targetRole) {
+                            const boundRow = this._getVoiceProfileRow(boundTarget);
+                            const boundHasSample = Boolean(boundRow && cleanStr(boundRow.sample_audio_b64, 32));
+                            const boundOverride = boundTarget === "pea" ? vc.overrideVoiceId : "";
+                            if (boundHasSample || boundOverride) {
+                                synthRole = boundTarget;
+                                row = boundRow;
+                                hasSample = boundHasSample;
+                            }
+                        }
+                    }
                     const displayName = cleanStr(body.displayName, 32) || cleanStr(row?.display_name, 32) || (targetRole === "pea" ? "小豌豆" : targetRole);
                     const fallbackRole = cleanStr(body.fallbackRole, 32) || cleanStr(row?.fallback_role, 32) || (ROLE_NEURAL_VOICES[targetRole] ? targetRole : "narrator");
                     const cleanText = stripSpeechTextForTts(cleanStr(body.text, 240)) || `大家好，我是${displayName}！现在每一本故事书里都是我的声音啦！`;
-                    const vc = this._getEffectiveVoiceCloneConfig();
-                    const effectiveOverride = targetRole === "pea" ? vc.overrideVoiceId : "";
+                    const effectiveOverride = synthRole === "pea" ? vc.overrideVoiceId : "";
                     const vcForRole = { ...vc, overrideVoiceId: effectiveOverride };
-                    const hasSample = Boolean(row && cleanStr(row.sample_audio_b64, 32));
 
                     if (!hasSample && !effectiveOverride) {
                         return jsonResponse({
@@ -1286,7 +1396,7 @@ export class StoryMailboxDO extends DurableObject {
                             vcCfg: vcForRole,
                             cleanText,
                             profile: {
-                                role: targetRole,
+                                role: synthRole,
                                 hasSample,
                                 sampleAudioB64: hasSample ? row.sample_audio_b64 : "",
                                 sampleMime: row?.sample_mime || "audio/wav",
@@ -1296,38 +1406,36 @@ export class StoryMailboxDO extends DurableObject {
                                 providerVoiceId: row?.provider_voice_id || ""
                             },
                             syncFn: async (meta) => {
-                                if (row) this._updateVoiceSyncMetadata(targetRole, meta);
+                                if (row) this._updateVoiceSyncMetadata(synthRole, meta);
                             }
                         });
-                        const freshRow = this._getVoiceProfileRow(targetRole);
+                        if (row && row.last_error) {
+                            this._updateVoiceSyncMetadata(synthRole, { lastError: "" });
+                        }
+                        const freshRow = this._getVoiceProfileRow(synthRole);
                         return jsonResponse({
                             ok: true,
                             mode: "cloned",
                             audioBase64: res.audioBase64,
                             message: `太棒啦！已用【${vc.providerLabel}】为你实时合成${displayName}的专属声音试听！`,
-                            profile: this._formatPublicVoiceProfile(freshRow, targetRole)
+                            profile: this._formatPublicVoiceProfile(freshRow, synthRole)
                         });
                     } catch (err) {
                         const errMsg = cleanStr(err?.message || err, 260);
                         if (row) {
-                            this._updateVoiceSyncMetadata(targetRole, {
-                                provider: vc.provider,
-                                providerVoiceId: row.provider_voice_id || "",
-                                syncedAt: Number(row.provider_synced_at) || 0,
-                                lastError: errMsg
-                            });
+                            this._updateVoiceSyncMetadata(synthRole, { lastError: errMsg });
                         }
                         let fallbackAudio = "";
                         try {
                             fallbackAudio = await synthesizeNeuralMp3Base64(cleanText, fallbackRole);
                         } catch (_) {}
-                        const freshRow = this._getVoiceProfileRow(targetRole);
+                        const freshRow = this._getVoiceProfileRow(synthRole);
                         return jsonResponse({
                             ok: true,
                             mode: "fallback",
                             audioBase64: fallbackAudio,
                             message: `克隆接口暂时没有联通（${errMsg.slice(0, 70)}），先用默认声音为你播报～`,
-                            profile: this._formatPublicVoiceProfile(freshRow, targetRole)
+                            profile: this._formatPublicVoiceProfile(freshRow, synthRole)
                         });
                     }
                 }
@@ -1403,6 +1511,7 @@ export default {
 
                     const edgeCache = typeof caches !== "undefined" ? caches.default : null;
                     let activeVcProvider = "";
+                    let syncRole = cloneRole;
 
                     if (cloneRole && env?.STORY_MAILBOX) {
                         try {
@@ -1412,15 +1521,16 @@ export default {
                                 headers: { "X-Internal-Worker": "pea-internal" }
                             });
                             const rawProfile = rawRes.ok ? await rawRes.json().catch(() => null) : null;
+                            syncRole = sanitizeVoiceRole(rawProfile?.resolvedRole || cloneRole);
                             const vcCfg = rawProfile?.effectiveConfig || getVoiceCloneConfig(env);
-                            const effectiveOverride = cloneRole === "pea" ? (vcCfg?.overrideVoiceId || "") : "";
+                            const effectiveOverride = syncRole === "pea" ? (vcCfg?.overrideVoiceId || "") : "";
                             activeVcProvider = vcCfg?.provider || "";
 
                             if (vcCfg && vcCfg.configured && rawProfile && rawProfile.ok && rawProfile.enabled && (rawProfile.hasSample || effectiveOverride)) {
                                 const cloneHash = await sha256Hex(JSON.stringify({
                                     v: 3,
                                     source: "clone",
-                                    voiceProfileId: cloneRole,
+                                    voiceProfileId: syncRole,
                                     provider: vcCfg.provider,
                                     model: vcCfg.model,
                                     voiceVersion: rawProfile.version || 0,
@@ -1451,7 +1561,7 @@ export default {
                                 const cloned = await runClonedTtsWithEnroll({
                                     vcCfg: { ...vcCfg, overrideVoiceId: effectiveOverride },
                                     cleanText,
-                                    profile: rawProfile,
+                                    profile: { ...rawProfile, role: syncRole },
                                     syncFn: async (meta) => {
                                         await stub.fetch("https://mailbox.internal/api/voice-profile/internal-sync", {
                                             method: "POST",
@@ -1459,16 +1569,29 @@ export default {
                                                 "Content-Type": "application/json",
                                                 "X-Internal-Worker": "pea-internal"
                                             },
-                                            body: JSON.stringify({ role: cloneRole, ...meta })
+                                            body: JSON.stringify({ role: syncRole, ...meta })
                                         }).catch(() => {});
                                     }
                                 });
 
                                 if (cloned && cloned.audioBase64) {
+                                    if (rawProfile.lastError) {
+                                        const clrPromise = stub.fetch("https://mailbox.internal/api/voice-profile/internal-sync", {
+                                            method: "POST",
+                                            headers: {
+                                                "Content-Type": "application/json",
+                                                "X-Internal-Worker": "pea-internal"
+                                            },
+                                            body: JSON.stringify({ role: syncRole, lastError: "" })
+                                        }).catch(() => {});
+                                        if (ctx && typeof ctx.waitUntil === "function") {
+                                            ctx.waitUntil(clrPromise);
+                                        }
+                                    }
                                     const clonePayload = JSON.stringify({
                                         ok: true,
                                         role,
-                                        voiceProfileId: cloneRole,
+                                        voiceProfileId: syncRole,
                                         voiceSource: "cloned",
                                         provider: vcCfg.provider,
                                         voiceVersion: rawProfile.version || 1,
@@ -1512,7 +1635,7 @@ export default {
                                         "X-Internal-Worker": "pea-internal"
                                     },
                                     body: JSON.stringify({
-                                        role: cloneRole,
+                                        role: syncRole,
                                         provider: activeVcProvider || "siliconflow",
                                         lastError: cloneErr?.message || String(cloneErr)
                                     })

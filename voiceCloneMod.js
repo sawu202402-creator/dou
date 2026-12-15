@@ -129,6 +129,23 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
     }
 }
 
+function parseRetryDelayMs(res, defaultMs = 1800) {
+    const raw = res?.headers?.get?.("Retry-After");
+    const num = Number(raw);
+    const ms = Number.isFinite(num) && num > 0 ? Math.round(num * 1000) : defaultMs;
+    return Math.max(1200, Math.min(3500, ms));
+}
+
+async function fetchWith429Retry(url, options = {}, timeoutMs = 18000, maxRetries = 1) {
+    let res = await fetchWithTimeout(url, options, timeoutMs);
+    for (let attempt = 0; attempt < maxRetries && res.status === 429; attempt++) {
+        try { await res.body?.cancel?.(); } catch (_) {}
+        await new Promise((r) => setTimeout(r, parseRetryDelayMs(res)));
+        res = await fetchWithTimeout(url, options, timeoutMs);
+    }
+    return res;
+}
+
 async function readErrorSummary(res) {
     try {
         const text = await res.text();
@@ -172,7 +189,7 @@ export async function enrollClonedVoice(cfg, {
     const verNum = Math.max(1, Number(version) || 1);
 
     if (cfg.provider === "siliconflow") {
-        const res = await fetchWithTimeout(`${cfg.baseUrl}/v1/uploads/audio/voice`, {
+        const res = await fetchWith429Retry(`${cfg.baseUrl}/v1/uploads/audio/voice`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${cfg.apiKey}`,
@@ -227,7 +244,7 @@ export async function enrollClonedVoice(cfg, {
         }
 
         const voiceId = `${safeRole}_story_v${verNum}_${Date.now().toString(36).slice(-5)}`;
-        const cloneRes = await fetchWithTimeout(`${cfg.baseUrl}/v1/voice_clone`, {
+        const cloneRes = await fetchWith429Retry(`${cfg.baseUrl}/v1/voice_clone`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${cfg.apiKey}`,
@@ -285,7 +302,7 @@ export async function synthesizeClonedSpeech(cfg, {
     }
 
     if (cfg.provider === "siliconflow") {
-        const res = await fetchWithTimeout(`${cfg.baseUrl}/v1/audio/speech`, {
+        const res = await fetchWith429Retry(`${cfg.baseUrl}/v1/audio/speech`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${cfg.apiKey}`,
@@ -318,7 +335,7 @@ export async function synthesizeClonedSpeech(cfg, {
     }
 
     if (cfg.provider === "minimax") {
-        const res = await fetchWithTimeout(`${cfg.baseUrl}/v1/t2a_v2`, {
+        const res = await fetchWith429Retry(`${cfg.baseUrl}/v1/t2a_v2`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${cfg.apiKey}`,
@@ -394,7 +411,7 @@ export async function synthesizeClonedSpeech(cfg, {
                 reference_id: voiceId
             };
 
-        const res = await fetchWithTimeout(`${cfg.baseUrl}/v1/tts`, {
+        const res = await fetchWith429Retry(`${cfg.baseUrl}/v1/tts`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${cfg.apiKey}`,
