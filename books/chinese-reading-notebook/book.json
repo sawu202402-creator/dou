@@ -711,6 +711,291 @@
           ]
         }
       ]
+    },
+    {
+      "pageNumber": 8,
+      "title": "《荷花》· 叶圣陶",
+      "titlePinyin": "hé huā yè shèng táo",
+      "articleTitle": "荷花",
+      "articleAuthor": "叶圣陶",
+      "genre": "🪷 经典写景",
+      "storyParagraphs": [
+        {
+          "text": "清早，我到公园去玩，一进门就闻到一阵清香，赶紧往荷花池边跑去。荷叶挨挨挤挤的，像一个个碧绿的大圆盘。",
+          "pinyin": "qīng zǎo wǒ dào gōng yuán qù wán yí jìn mén jiù wén dào yí zhèn qīng xiāng gǎn jǐn wǎng hé huā chí biān pǎo qù hé yè āi āi jǐ jǐ de xiàng yí gè gè bì lǜ de dà yuán pán"
+        },
+        {
+          "text": "白荷花在这些大圆盘之间冒出来。有的才展开两三片花瓣儿。有的花瓣儿全展开了，露出嫩黄色的小莲蓬。有的还是花骨朵儿，看起来饱胀得马上要破裂似的。",
+          "pinyin": "bái hé huā zài zhè xiē dà yuán pán zhī jiān mào chū lái yǒu de cái zhǎn kāi liǎng sān piàn huā bàn er yǒu de huā bàn er quán zhǎn kāi le lù chū nèn huáng sè de xiǎo lián peng yǒu de hái shì huā gū duǒ er kàn qǐ lái bǎo zhàng de mǎ shàng yào pò liè shì de"
+        },
+        {
+          "text": "我忽然觉得自己仿佛就是一朵荷花，穿着雪白的衣裳，站在阳光里。一阵微风吹过来，我就翩翩起舞。蜻蜓飞过来，告诉我清早飞行的快乐；小鱼在脚下游过，告诉我昨夜做的好梦。",
+          "pinyin": "wǒ hū rán jué de zì jǐ fǎng fú jiù shì yì duǒ hé huā chuān zhe xuě bái de yī shang zhàn zài yáng guāng lǐ yí zhèn wēi fēng chuī guò lái wǒ jiù piān piān qǐ wǔ qīng tíng fēi guò lái gào su wǒ qīng zǎo fēi xíng de kuài lè xiǎo yú zài jiǎo xià yóu guò gào su wǒ zuó yè zuò de hǎo mèng"
+        }
+      ],
+      "goodWords": [
+        {
+          "word": "挨挨挤挤",
+          "pinyin": "āi āi jǐ jǐ",
+          "meaning": "形容荷叶一片紧挨着另一片，又密又热闹的样子。"
+        },
+        {
+          "word": "碧绿",
+          "pinyin": "bì lǜ",
+          "meaning": "像翡翠一样青翠发亮的绿色。"
+        },
+        {
+          "word": "饱胀",
+          "pinyin": "bǎo zhàng",
+          "meaning": "饱满鼓鼓的，好像下一秒就要撑开一样。"
+        },
+        {
+          "word": "翩翩起舞",
+          "pinyin": "piān piān qǐ wǔ",
+          "meaning": "动作轻快优美地随着风跳起舞来。"
+        }
+      ],
+      "goodSentences": [
+        {
+          "text": "荷叶挨挨挤挤的，像一个个碧绿的大圆盘。",
+          "pinyin": "hé yè āi āi jǐ jǐ de xiàng yí gè gè bì lǜ de dà yuán pán",
+          "note": "用一个“挨挨挤挤”写出了荷叶多又密，再比喻成碧绿的大圆盘，画面感一下子就出来啦！"
+        },
+        {
+          "text": "有的才展开两三片花瓣儿，有的全展开了，有的还是花骨朵儿，看起来饱胀得马上要破裂似的。",
+          "pinyin": "yǒu de cái zhǎn kāi liǎng sān piàn huā bàn er yǒu de quán zhǎn kāi le yǒu de hái shì huā gū duǒ er kàn qǐ lái bǎo zhàng de mǎ shàng yào pò liè shì de",
+          "note": "用“有的……有的……有的……”把荷花不同的样子排着队写出来，读起来特别有节奏。"
+        }
+      ],
+      "readingTip": "观察花草时，可以先写叶子，再用“有的……有的……有的……”写出花儿的不同姿态；最后还可以闭上眼睛，把自己想象成一朵花，写写小动物会对你说什么话！"
+    },
+    {
+      "pageNumber": 9,
+      "title": "《燕子》· 郑振铎",
+      "titlePinyin": "yàn zi zhèng zhèn duó",
+      "articleTitle": "燕子",
+      "articleAuthor": "郑振铎",
+      "genre": "🐦 经典散文",
+      "storyParagraphs": [
+        {
+          "text": "一身乌黑的羽毛，一对轻快有力的翅膀，加上剪刀似的尾巴，凑成了那样可爱的活泼的小燕子。",
+          "pinyin": "yì shēn wū hēi de yǔ máo yí duì qīng kuài yǒu lì de chì bǎng jiā shàng jiǎn dāo shì de wěi ba còu chéng le nà yàng kě ài de huó pō de xiǎo yàn zi"
+        },
+        {
+          "text": "二三月的春日里，轻风微微地吹拂着，如毛的细雨由天上洒落着。千条万条的柔柳，红的白的黄的花，青的草，绿的叶，都像赶集似的聚拢来，形成了烂漫无比的春天。",
+          "pinyin": "èr sān yuè de chūn rì lǐ qīng fēng wēi wēi de chuī fú zhe rú máo de xì yǔ yóu tiān shàng sǎ luò zhe qiān tiáo wàn tiáo de róu liǔ hóng de bái de huáng de huā qīng de cǎo lǜ de yè dōu xiàng gǎn jí shì de jù lǒng lái xíng chéng le làn màn wú bǐ de chūn tiān"
+        },
+        {
+          "text": "小燕子斜飞在阳光下，叽的一声，已由这里的稻田上，飞到那边的高柳下了。还有几只横掠过波光粼粼的湖面，小燕子的翼尖或剪尾，偶尔沾了一下水面，那小圆晕便一圈一圈地荡漾开去。",
+          "pinyin": "xiǎo yàn zi xié fēi zài yáng guāng xià jī de yì shēng yǐ yóu zhè lǐ de dào tián shàng fēi dào nà biān de gāo liǔ xià le hái yǒu jǐ zhī héng lüè guò bō guāng lín lín de hú miàn xiǎo yàn zi de yì jiān huò jiǎn wěi ǒu ěr zhān le yí xià shuǐ miàn nà xiǎo yuán yùn biàn yì quān yì quān de dàng yàng kāi qù"
+        }
+      ],
+      "goodWords": [
+        {
+          "word": "轻快有力",
+          "pinyin": "qīng kuài yǒu lì",
+          "meaning": "动作又轻巧敏捷，又充满力量的样子。"
+        },
+        {
+          "word": "吹拂",
+          "pinyin": "chuī fú",
+          "meaning": "春风轻轻地吹过脸庞或树梢。"
+        },
+        {
+          "word": "聚拢",
+          "pinyin": "jù lǒng",
+          "meaning": "从四面八方聚集到一块儿来。"
+        },
+        {
+          "word": "荡漾",
+          "pinyin": "dàng yàng",
+          "meaning": "水面波纹一圈圈温柔起伏波动的样子。"
+        }
+      ],
+      "goodSentences": [
+        {
+          "text": "一身乌黑的羽毛，一对轻快有力的翅膀，加上剪刀似的尾巴，凑成了那样可爱的活泼的小燕子。",
+          "pinyin": "yì shēn wū hēi de yǔ máo yí duì qīng kuài yǒu lì de chì bǎng jiā shàng jiǎn dāo shì de wěi ba còu chéng le nà yàng kě ài de huó pō de xiǎo yàn zi",
+          "note": "按羽毛、翅膀、尾巴的顺序抓住最突出的特点，三句话就能画出一只活灵活现的小燕子！"
+        },
+        {
+          "text": "千条万条的柔柳，红的白的黄的花，青的草，绿的叶，都像赶集似的聚拢来，形成了烂漫无比的春天。",
+          "pinyin": "qiān tiáo wàn tiáo de róu liǔ hóng de bái de huáng de huā qīng de cǎo lǜ de yè dōu xiàng gǎn jí shì de jù lǒng lái xíng chéng le làn màn wú bǐ de chūn tiān",
+          "note": "把春天花草抽芽开放比作热闹的“赶集”，仿佛整个大自然都在欢呼呢！"
+        }
+      ],
+      "readingTip": "描写小动物外形时，不需要从头说到脚写太多，挑出最神气的两三个部位（比如乌黑羽毛、剪刀尾巴），用上“像……似的”，就能立刻生动起来！"
+    },
+    {
+      "pageNumber": 10,
+      "title": "《火烧云》· 萧红",
+      "titlePinyin": "huǒ shāo yún xiāo hóng",
+      "articleTitle": "火烧云",
+      "articleAuthor": "萧红",
+      "genre": "🌅 经典写景",
+      "storyParagraphs": [
+        {
+          "text": "晚饭过后，火烧云上来了。霞光照得小孩子的脸红红的。大白狗变成红的了，红公鸡变成金的了，黑母鸡变成紫檀色的了，连喂猪的老爷爷也笑盈盈地变成金胡子了。",
+          "pinyin": "wǎn fàn guò hòu huǒ shāo yún shàng lái le xiá guāng zhào de xiǎo hái zi de liǎn hóng hóng de dà bái gǒu biàn chéng hóng de le hóng gōng jī biàn chéng jīn de le hēi mǔ jī biàn chéng zǐ tán sè de le lián wèi zhū de lǎo yé ye yě xiào yíng yíng de biàn chéng jīn hú zi le"
+        },
+        {
+          "text": "天上的云从西边一直烧到东边，红彤彤的，好像是天空着了火。这地方的火烧云变化极多，一会儿红彤彤的，一会儿金灿灿的，一会儿半紫半黄，一会儿半灰半百合色。葡萄灰、梨黄、茄子紫，这些颜色天空都有。",
+          "pinyin": "tiān shàng de yún cóng xī biān yì zhí shāo dào dōng biān hóng tōng tōng de hǎo xiàng shì tiān kōng zháo le huǒ zhè dì fang de huǒ shāo yún biàn huà jí duō yí huì er hóng tōng tōng de yí huì er jīn càn càn de yí huì er bàn zǐ bàn huáng yí huì er bàn huī bàn bǎi hé sè pú tao huī lí huáng qié zi zǐ zhè xiē yán sè tiān kōng dōu yǒu"
+        },
+        {
+          "text": "一会儿，天空出现一匹马，马头向南，马尾向西，过了两三秒钟就变得模糊了。忽然又来了一条大狗，接着又来了一头威武的大狮子。可是一转眼，它们又恍恍惚惚地变成别的样子啦。",
+          "pinyin": "yí huì er tiān kōng chū xiàn yì pǐ mǎ mǎ tóu xiàng nán mǎ wěi xiàng xī guò le liǎng sān miǎo zhōng jiù biàn de mó hu le hū rán yòu lái le yì tiáo dà gǒu jiē zhe yòu lái le yì tóu wēi wǔ de dà shī zi kě shì yì zhuǎn yǎn tā men yòu huǎng huǎng hū hū de biàn chéng bié de yàng zi la"
+        }
+      ],
+      "goodWords": [
+        {
+          "word": "红彤彤",
+          "pinyin": "hóng tōng tōng",
+          "meaning": "形容云霞、苹果或小脸蛋鲜艳发红的样子。"
+        },
+        {
+          "word": "金灿灿",
+          "pinyin": "jīn càn càn",
+          "meaning": "形容金黄色非常明亮、闪闪发光的样子。"
+        },
+        {
+          "word": "葡萄灰",
+          "pinyin": "pú tao huī",
+          "meaning": "像青紫葡萄表面那层薄霜一样温柔的灰色。"
+        },
+        {
+          "word": "威武",
+          "pinyin": "wēi wǔ",
+          "meaning": "力量强大、神气雄壮、让人敬佩的样子。"
+        }
+      ],
+      "goodSentences": [
+        {
+          "text": "天上的云从西边一直烧到东边，红彤彤的，好像是天空着了火。",
+          "pinyin": "tiān shàng de yún cóng xī biān yì zhí shāo dào dōng biān hóng tōng tōng de hǎo xiàng shì tiān kōng zháo le huǒ",
+          "note": "一个“烧”字写活了火烧云漫天铺开的气势和耀眼的红光！"
+        },
+        {
+          "text": "这地方的火烧云变化极多，一会儿红彤彤的，一会儿金灿灿的，一会儿半紫半黄，一会儿半灰半百合色。",
+          "pinyin": "zhè dì fang de huǒ shāo yún biàn huà jí duō yí huì er hóng tōng tōng de yí huì er jīn càn càn de yí huì er bàn zǐ bàn huáng yí huì er bàn huī bàn bǎi hé sè",
+          "note": "四个“一会儿……”连用，把晚霞眨眼千变万化的神奇样子写得特别热闹！"
+        }
+      ],
+      "readingTip": "写颜色的时候，试试用身边好吃的水果和漂亮的花来起名字，比如“葡萄灰”“梨黄”“草莓粉”，再去看看天上的云像什么小动物在奔跑！"
+    },
+    {
+      "pageNumber": 11,
+      "title": "《繁星》· 巴金",
+      "titlePinyin": "fán xīng bā jīn",
+      "articleTitle": "繁星",
+      "articleAuthor": "巴金",
+      "genre": "✨ 星空散文",
+      "storyParagraphs": [
+        {
+          "text": "我爱月夜，但我也爱星天。从前在家乡七八月的夜晚，在庭院里纳凉的时候，我最爱看天上密密麻麻的星星。",
+          "pinyin": "wǒ ài yuè yè dàn wǒ yě ài xīng tiān cóng qián zài jiā xiāng qī bā yuè de yè wǎn zài tíng yuàn lǐ nà liáng de shí hou wǒ zuì ài kàn tiān shàng mì mi mā mā de xīng xing"
+        },
+        {
+          "text": "如今在海上，每晚和繁星相对，我把它们认得很熟了。我躺在舱面上，仰望天空。深蓝色的天空里，悬着无数半明半昧的星。船在动，星也在动，它们是这样低，真是摇摇欲坠呢！",
+          "pinyin": "rú jīn zài hǎi shàng měi wǎn hé fán xīng xiāng duì wǒ bǎ tā men rèn de hěn shú le wǒ tǎng zài cāng miàn shàng yǎng wàng tiān kōng shēn lán sè de tiān kōng lǐ xuán zhe wú shù bàn míng bàn mèi de xīng chuán zài dòng xīng yě zài dòng tā men shì zhè yàng dī zhēn shì yáo yáo yù zhuì ne"
+        },
+        {
+          "text": "渐渐地我的眼睛模糊了，我好像看见无数萤火虫在我的周围飞舞。海上的夜是柔和的，是静寂的，是梦幻的。我望着那许多认识的星，我仿佛看见它们在对我眨眼，我仿佛听见它们在小声说话。",
+          "pinyin": "jiàn jiàn de wǒ de yǎn jīng mó hu le wǒ hǎo xiàng kàn jiàn wú shù yíng huǒ chóng zài wǒ de zhōu wéi fēi wǔ hǎi shàng de yè shì róu hé de shì jìng jì de shì mèng huàn de wǒ wàng zhe nà xǔ duō rèn shi de xīng wǒ fǎng fú kàn jiàn tā men zài duì wǒ zhǎ yǎn wǒ fǎng fú tīng jiàn tā men zài xiǎo shēng shuō huà"
+        }
+      ],
+      "goodWords": [
+        {
+          "word": "密密麻麻",
+          "pinyin": "mì mi mā mā",
+          "meaning": "形容又多又密集，像一颗颗亮晶晶的小豆子挤在一起。"
+        },
+        {
+          "word": "半明半昧",
+          "pinyin": "bàn míng bàn mèi",
+          "meaning": "一会儿明亮，一会儿又微微暗下来、闪烁不定的样子。"
+        },
+        {
+          "word": "摇摇欲坠",
+          "pinyin": "yáo yáo yù zhuì",
+          "meaning": "轻轻晃动着，好像快要从天上掉下来一样。"
+        },
+        {
+          "word": "静寂",
+          "pinyin": "jìng jì",
+          "meaning": "安静得几乎听不见一丝喧闹声，非常温柔安宁。"
+        }
+      ],
+      "goodSentences": [
+        {
+          "text": "海上的夜是柔和的，是静寂的，是梦幻的。",
+          "pinyin": "hǎi shàng de yè shì róu hé de shì jìng jì de shì mèng huàn de",
+          "note": "短短三个“是……的”排比句，像三把轻柔的小刷子，涂出了大海夜晚最美的颜色！"
+        },
+        {
+          "text": "我仿佛看见它们在对我眨眼，我仿佛听见它们在小声说话。",
+          "pinyin": "wǒ fǎng fú kàn jiàn tā men zài duì wǒ zhǎ yǎn wǒ fǎng fú tīng jiàn tā men zài xiǎo shēng shuō huà",
+          "note": "把远在天边的星星当成会眨眼、会讲悄悄话的好朋友，夜晚一下子变得好温暖！"
+        }
+      ],
+      "readingTip": "夜晚看月亮或数星星的时候，不但可以写“看见了什么”，还可以用上“我仿佛听见……”，把安静的夜景写成温暖的童话！"
+    },
+    {
+      "pageNumber": 12,
+      "title": "《“小布头”奇遇记》· 孙幼军",
+      "titlePinyin": "xiǎo bù tóu qí yù jì sūn yòu jūn",
+      "articleTitle": "“小布头”奇遇记",
+      "articleAuthor": "孙幼军",
+      "genre": "🧸 中国童话",
+      "storyParagraphs": [
+        {
+          "text": "布娃娃小布头长着两颗黑亮亮的纽扣眼睛，穿着蓝布工作服，神气活现的。他总是挺起小胸脯，一心想成为一个勇敢的男子汉。",
+          "pinyin": "bù wá wa xiǎo bù tóu zhǎng zhe liǎng kē hēi liàng liàng de niǔ kòu yǎn jīng chuān zhe lán bù gōng zuò fú shén qì huó xiàn de tā zǒng shì tǐng qǐ xiǎo xiōng pú yì xīn xiǎng chéng wéi yí gè yǒng gǎn de nán zǐ hàn"
+        },
+        {
+          "text": "有一回，小布头坐着大风筝飞进了宽广的田野里。一路上，他遇见了爱吹牛的大铁勺子、聪明的小蟋蟀，还敢和粮仓里偷吃粮食的老鼠勇敢对阵。",
+          "pinyin": "yǒu yì huí xiǎo bù tóu zuò zhe dà fēng zheng fēi jìn le kuān guǎng de tián yě lǐ yí lù shàng tā yù jiàn le ài chuī niú de dà tiě sháo zi cōng ming de xiǎo xī shuài hái gǎn hé liáng cāng lǐ tōu chī liáng shi de lǎo shǔ yǒng gǎn duì zhèn"
+        },
+        {
+          "text": "经历了一连串奇遇后，小布头再也不是那个挑食浪费的小调皮了。他懂得了每一粒粮食都来之不易，也明白了关心和保护朋友才是真正的勇敢。",
+          "pinyin": "jīng lì le yì lián chuàn qí yù hòu xiǎo bù tóu zài yě bú shì nà gè tiāo shí làng fèi de xiǎo tiáo pí le tā dǒng de le měi yí lì liáng shi dōu lái zhī bú yì yě míng bai le guān xīn hé bǎo hù péng you cái shì zhēn zhèng de yǒng gǎn"
+        }
+      ],
+      "goodWords": [
+        {
+          "word": "黑亮亮",
+          "pinyin": "hēi liàng liàng",
+          "meaning": "又黑又亮、像两颗小黑葡萄一样闪闪发亮。"
+        },
+        {
+          "word": "神气活现",
+          "pinyin": "shén qì huó xiàn",
+          "meaning": "非常得意、充满自信又活蹦乱跳的模样。"
+        },
+        {
+          "word": "来之不易",
+          "pinyin": "lái zhī bú yì",
+          "meaning": "花了很多力气和汗水才得到的，非常珍贵。"
+        },
+        {
+          "word": "勇敢",
+          "pinyin": "yǒng gǎn",
+          "meaning": "遇到困难时不害怕、也不随便退缩，还愿意保护好朋友。"
+        }
+      ],
+      "goodSentences": [
+        {
+          "text": "布娃娃小布头长着两颗黑亮亮的纽扣眼睛，穿着蓝布工作服，神气活现的。",
+          "pinyin": "bù wá wa xiǎo bù tóu zhǎng zhe liǎng kē hēi liàng liàng de niǔ kòu yǎn jīng chuān zhe lán bù gōng zuò fú shén qì huó xiàn de",
+          "note": "先写黑亮亮的纽扣眼睛，再写蓝布工作服，童话主角的可爱模样立刻就站在眼前啦！"
+        },
+        {
+          "text": "他懂得了每一粒粮食都来之不易，也明白了关心和保护朋友才是真正的勇敢。",
+          "pinyin": "tā dǒng de le měi yí lì liáng shi dōu lái zhī bú yì yě míng bai le guān xīn hé bǎo hù péng you cái shì zhēn zhèng de yǒng gǎn",
+          "note": "好童话不仅有好玩的冒险，还会写主角慢慢长大、懂得道理的暖心收获。"
+        }
+      ],
+      "readingTip": "自己编玩具大冒险故事时，可以给小玩具起一个可爱的外貌特点，比如“黑亮亮的纽扣眼睛”，再让他去一场冒险里学会一个温暖的本领！"
     }
   ]
 }

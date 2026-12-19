@@ -303,13 +303,20 @@ function bookHasComicPanels(book) {
     );
 }
 
+function pageHasComicPanels(page) {
+    return Boolean(page && Array.isArray(page.panels) && page.panels.length > 0);
+}
+
 function syncChrome() {
+    const inReader = state.view === 'reader' && Boolean(state.currentBook);
+    const currentPage = inReader ? state.currentBook?.pages?.[state.pageIndex] : null;
+    const hasComic = pageHasComicPanels(currentPage);
+    const effectiveMode = (state.mode === 'comic' && hasComic) ? 'comic' : 'storybook';
+
     appEl.setAttribute('data-view', state.view);
-    appEl.setAttribute('data-mode', state.mode);
+    appEl.setAttribute('data-mode', effectiveMode);
     appEl.setAttribute('data-pinyin', state.pinyinOn ? 'on' : 'off');
 
-    const inReader = state.view === 'reader' && Boolean(state.currentBook);
-    const hasComic = bookHasComicPanels(state.currentBook);
     btnBackShelf.hidden = !inReader;
     modeCapsuleEl.hidden = !inReader || !hasComic;
     btnAutoplay.hidden = !inReader;
@@ -326,7 +333,7 @@ function syncChrome() {
         btnModeStorybook.textContent = '📖 绘本';
     }
 
-    const isStory = state.mode === 'storybook';
+    const isStory = effectiveMode === 'storybook';
     btnModeStorybook.classList.toggle('is-active', isStory);
     btnModeStorybook.setAttribute('aria-pressed', String(isStory));
     btnModeComic.classList.toggle('is-active', !isStory);
@@ -471,7 +478,7 @@ function prefetchCurrentPage() {
         queue.push(item);
     };
     const narratorProfileId = voiceStudio.resolveVoiceProfileId('narrator', '故事姐姐');
-    if (state.mode === 'storybook') {
+    if (state.mode === 'storybook' || !pageHasComicPanels(page)) {
         for (const p of (page.storyParagraphs || []).slice(0, 2)) {
             if (p?.text) pushPrefetch({ text: p.text, role: 'narrator', voiceProfileId: narratorProfileId });
         }
@@ -522,7 +529,7 @@ function getPageSpeechQueue(book, page) {
     if (!book || !page) return items;
     const narratorProfileId = voiceStudio.resolveVoiceProfileId('narrator', '故事姐姐');
 
-    if (state.mode === 'storybook') {
+    if (state.mode === 'storybook' || !pageHasComicPanels(page)) {
         if (page.title) {
             items.push({ text: `第${page.pageNumber}页，${page.title}`, role: 'narrator', voiceProfileId: narratorProfileId, speakKey: '' });
         }
@@ -682,7 +689,7 @@ function renderCurrentView({ flashMagic = false } = {}) {
     const page = pages[state.pageIndex];
 
     const narratorProfileId = voiceStudio.resolveVoiceProfileId('narrator', '故事姐姐');
-    if (state.mode === 'storybook' || !bookHasComicPanels(book)) {
+    if (state.mode === 'storybook' || !pageHasComicPanels(page)) {
         const rendererFn = book.bookType === 'notebook' ? renderNotebookPage : renderStorybookPage;
         rendererFn(mainStageEl, book, page, {
             pageIndex: state.pageIndex,
@@ -812,6 +819,8 @@ function bindEvents() {
 
     btnModeComic.addEventListener('click', () => {
         audioEngine.unlockInGesture();
+        const currentPage = state.currentBook?.pages?.[state.pageIndex];
+        if (!pageHasComicPanels(currentPage)) return;
         if (state.mode !== 'comic') {
             stopAllSpeechAndAutoplay();
             state.mode = 'comic';

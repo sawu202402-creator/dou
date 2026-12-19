@@ -968,6 +968,21 @@ async function main() {
         await evalJs(`document.getElementById('btn-lightbox-close').click()`);
         await waitFor(`document.getElementById('art-lightbox').hidden === true`, 2000, 'close notebook lightbox');
         await saveScreenshot(cdp, sessionId, '08-split-notebook.png');
+
+        // 验证切换到第 8 篇（纯文字无分镜页）时自动隐藏漫画切换胶囊且从漫画模式切过来也能正常显示积累本
+        await evalJs(`document.getElementById('btn-mode-comic').click()`);
+        await waitFor(`Boolean(document.querySelector('.comic-grid'))`, 3000, 'notebook p1 comic mode');
+        await evalJs(`document.querySelector('.page-dot[data-page-idx="7"]').click()`);
+        await waitFor(`Boolean(document.querySelector('.notebook-sheet[data-page-number="8"]'))`, 3000, 'notebook p8 text-first fallback');
+        assert.equal(await evalJs(`Boolean(document.querySelector('.notebook-thumb-btn'))`), false, '第8篇无配图时不应显示缩略图按钮');
+        assert.equal(await evalJs(`document.getElementById('mode-capsule').hidden`), true, '当前页无分镜时应隐藏模式切换胶囊');
+        assert.equal(await evalJs(`document.documentElement.scrollWidth <= window.innerWidth`), true, '第8篇纯文字积累本存在横向溢出');
+        // 还原为第1页积累本模式，避免影响后续全屏测试
+        await evalJs(`document.querySelector('.page-dot[data-page-idx="0"]').click()`);
+        await waitFor(`document.getElementById('mode-capsule').hidden === false`, 3000, 'notebook p1 restore mode capsule');
+        await evalJs(`document.getElementById('btn-mode-storybook').click()`);
+        await waitFor(`Boolean(document.querySelector('.notebook-sheet[data-page-number="1"]'))`, 3000, 'notebook p1 restore storybook mode');
+
         await evalJs(`document.getElementById('btn-back-shelf').click()`);
         await waitFor(`window.__PEA_STORY_HOUSE__.getState().view === 'shelf'`, 3000, 'return from notebook to shelf');
         console.log('✓ [590x820] 文字主导积累本排版（好词宝石盒、佳句摘抄栏、零横向溢出）通过');

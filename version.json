@@ -1,9 +1,9 @@
 {
-  "version": "2026.12.12.001",
-  "updatedAt": "2026-12-12T16:01:00+05:30",
-  "latestBookId": "secret-wizard-pea",
-  "latestPage": 1,
-  "changeType": "new_book",
-  "summary": "新书上线：《小豌豆的秘密小巫师》（6页全彩绘本+漫画）",
-  "announcement": "小豌豆！你的新故事《小豌豆的秘密小巫师》画好摆上书架第一位啦，快看看会自己打羽毛球的球拍和飞上天的弟弟吧！"
+  "version": "2026.12.19.001",
+  "updatedAt": "2026-12-19T18:45:00+05:30",
+  "latestBookId": "chinese-reading-notebook",
+  "latestPage": 8,
+  "changeType": "new_page",
+  "summary": "《小豌豆的中国好文章积累本》新增5篇中国名家好文章（第8-12篇）",
+  "announcement": "小豌豆！你的《中国好文章积累本》又新添了5篇名家好文章，快去第8页看看《荷花》和《火烧云》吧！"
 }
